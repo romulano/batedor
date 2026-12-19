@@ -1,0 +1,13 @@
+#!/bin/sh
+# autoteste: prova que os comandos declarados funcionam sobre a amostra que a própria imagem traz.
+# Saída padrão: {"verificacoes":[{"nome","resultado":"passou|reprovou","detalhe"}],"passou":bool}
+# Código 0 só se passou. Se declarar indexar/alcance, grave em /saida (montado pelo Batedor) as
+# saídas sobre /batedor/amostra e copie amostra/esperado.json para /saida/esperado.json: o Batedor
+# confere formato e conteúdo do lado dele. Este exemplo só declara manifesto e autoteste.
+set -eu
+if [ -s /batedor/manifesto.json ]; then
+  printf '{"verificacoes":[{"nome":"manifesto_presente","resultado":"passou","detalhe":"manifesto.json na imagem"}],"passou":true}\n'
+  exit 0
+fi
+printf '{"verificacoes":[{"nome":"manifesto_presente","resultado":"reprovou","detalhe":"sem /batedor/manifesto.json"}],"passou":false}\n'
+exit 1

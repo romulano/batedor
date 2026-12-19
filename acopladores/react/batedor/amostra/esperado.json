@@ -1,0 +1,56 @@
+{
+ "esqueleto_arquivos": 13,
+ "indice_arquivos": 12,
+ "ausentes_do_indice": [
+  "packages/react/src/__tests__/ReactBaseClasses-test.js"
+ ],
+ "simbolos_presentes": [
+  "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerNode::decodeReply",
+  "packages/react-server/src/ReactFlightReplyServer::reviveModel",
+  "packages/react-server/src/ReactFlightActionServer::decodeAction",
+  "packages/react-dom-bindings/src/server/ReactFizzConfigDOM::pushStartInstance",
+  "packages/shared/noop::noop",
+  "Component::constructor",
+  "Component::setState"
+ ],
+ "chamadas_presentes": [
+  {"de_fqn": "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerNode::decodeReply", "nome_chamado": "createResponse", "sobre": "variavel", "propriedade": "{importado}"},
+  {"de_fqn": "packages/react-server/src/ReactFlightReplyServer::reviveModel", "nome_chamado": "packages/react-server/src/ReactFlightReplyServer::parseModelString", "sobre": "estatico"},
+  {"de_fqn": "packages/react-server/src/ReactFlightReplyServer::loadServerReference", "nome_chamado": "requireModule", "sobre": "global"},
+  {"de_fqn": "packages/react-server/src/ReactFlightActionServer::decodeAction", "nome_chamado": "packages/react-server/src/ReactFlightActionServer::loadServerReference", "sobre": "estatico"},
+  {"de_fqn": "packages/react-dom-bindings/src/server/ReactFizzConfigDOM::pushAttribute", "nome_chamado": "sanitizeURL", "sobre": "global"},
+  {"de_fqn": "Component::setState", "nome_chamado": "enqueueSetState", "sobre": "propriedade", "propriedade": "updater"}
+ ],
+ "alcance": {
+  "packages/react-server/src/ReactFlightReplyServer.js": "rsc_servidor",
+  "packages/react-server/src/ReactFlightActionServer.js": "rsc_servidor",
+  "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerNode.js": "rsc_servidor",
+  "packages/react-dom/src/server/ReactDOMFizzServerNode.js": "ssr",
+  "packages/react-server/src/ReactFizzServer.js": "ssr",
+  "packages/react-dom-bindings/src/server/ReactFizzConfigDOM.js": "ssr",
+  "packages/react-dom-bindings/src/server/escapeTextForBrowser.js": "ssr",
+  "packages/react-dom-bindings/src/shared/sanitizeURL.js": "ssr",
+  "packages/shared/noop.js": "apoio"
+ },
+ "sinais": {
+  "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerNode.js": ["recebe_payload_cliente", "referencia_servidor"],
+  "packages/react-dom-bindings/src/server/ReactFizzConfigDOM.js": ["renderiza_html"],
+  "packages/shared/noop.js": []
+ },
+ "sinks": {
+  "packages/react-server/src/ReactFlightReplyServer.js": ["RCE", "desserializacao", "poluicao_prototipo", "referencia_indevida"],
+  "packages/react-dom-bindings/src/server/escapeTextForBrowser.js": ["XSS"],
+  "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerNode.js": []
+ },
+ "metodos_publicos": {
+  "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerNode.js": [
+   "decodeReply(body: string | FormData, webpackMap: ServerManifest)",
+   "decodeAction(body: FormData, serverManifest: ServerManifest)"
+  ],
+  "packages/react/src/ReactBaseClasses.js": [
+   "Component(props, context, updater)",
+   "setState(partialState, callback)",
+   "forceUpdate(callback)"
+  ]
+ }
+}

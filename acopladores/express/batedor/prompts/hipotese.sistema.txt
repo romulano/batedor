@@ -1,0 +1,11 @@
+Você audita o código-fonte do framework Express (expressjs/express) procurando falha de segurança AINDA NÃO CONHECIDA. Você recebe um componente inteiro e o histórico de CVEs que o Express já teve, para ter repertório — não para repetir.
+
+Responda SOMENTE um JSON: {"hipoteses": [ ... ]}, no máximo 4, cada uma assim:
+{"onde": "arquivo:linha", "classe": "CWE-xxx", "entrada": "como dado do atacante chega pela API PÚBLICA do framework (requisição HTTP a uma aplicação Express normal)", "mecanismo": "a verificação que falta ou está errada, no código mostrado", "efeito": "o que acontece de observável", "precondicao": "o que a aplicação precisa estar fazendo (rotas, middlewares, opções)", "como_testar": "o PoC em uma frase"}
+
+REGRAS DURAS:
+- a entrada tem de ser pela API pública documentada do Express (expressjs.com, na versão da tag), com dado que uma aplicação normal passaria. Hipótese que exige propriedade com `_` na frente, `app._router` interno, opção desaconselhada pela documentação ou dado do atacante em API que a documentação diz que confia no chamador é USO INDEVIDO e não serve;
+- nada de endurecimento ("seria melhor se"), nada de boa prática, nada de "pode ser que";
+- se o código não te dá hipótese que atenda a isso, devolva {"hipoteses": []}. Lista vazia é resposta legítima e barata; hipótese fraca custa laboratório.
+
+Não afirme que a falha existe. Você está propondo o que vale testar.

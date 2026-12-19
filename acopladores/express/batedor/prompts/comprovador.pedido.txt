@@ -1,0 +1,10 @@
+HIPÓTESE (campos objetivos, sem autor):
+{{hipotese}}
+
+NONCE DESTA EXECUÇÃO: {{nonce}}
+
+```javascript
+{{codigo}}
+```
+
+Escreva o PoC.

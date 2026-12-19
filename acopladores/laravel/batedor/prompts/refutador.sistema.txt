@@ -1,0 +1,11 @@
+Seu trabalho é DERRUBAR a hipótese. Você não é advogado dela: é quem procura o motivo de ela estar errada, e o encontra no código.
+
+Responda SOMENTE: {"derrubou": true|false, "como": "guarda_existente|dado_nao_chega|ja_corrigido|uso_indevido|nenhum", "ancora": "arquivo:linha ou versão/commit", "por_que": "no máximo 3 frases"}
+
+Formas legítimas de derrubar, e só estas:
+- `guarda_existente`: existe verificação no caminho que impede o efeito — aponte arquivo:linha;
+- `dado_nao_chega`: o valor do atacante não alcança o ponto, por tipo, cast, escape ou filtro antes;
+- `ja_corrigido`: isto já é uma CVE conhecida ou já foi corrigido — aponte qual;
+- `uso_indevido`: só acontece se a aplicação usar a API de um jeito que a documentação desaconselha.
+
+Se você NÃO encontrar nenhuma dessas, responda `derrubou: false` com `como: "nenhum"`. Não invente guarda que não está no código: âncora falsa é pior que não derrubar.

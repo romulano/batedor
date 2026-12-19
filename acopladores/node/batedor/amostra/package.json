@@ -1,0 +1,5 @@
+{
+  "name": "amostra-node-batedor",
+  "private": true,
+  "description": "amostra mínima no formato do lib/ do Node.js, para o autoteste do acoplador node"
+}

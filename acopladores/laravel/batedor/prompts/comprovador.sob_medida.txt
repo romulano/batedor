@@ -1,0 +1,16 @@
+
+
+LAB SOB MEDIDA (opcional — peça SÓ se a precondição da hipótese depender disso).
+O lab padrão é só PHP 8.4 + o framework, sem rede. Se o experimento PRECISA de um serviço real (ex.: Redis para o throttle com Redis), de uma extensão PHP, de uma biblioteca composer que a aplicação teria (ex.: o cliente predis/predis) ou de um servidor HTTP com vários processos (ex.: corrida entre requisições), acrescente à resposta:
+  "lab": {"servicos": {"redis": "7-alpine"}, "extensoes": {"redis": "6.1.0"}, "composer": {"predis/predis": "2.2.2"}, "http": {"workers": 16}, "por_que": "por que a hipótese precisa de CADA item"}
+e, se pedir `http`, também "servidor_php": "<código do roteador que `php -S` serve em http://app:8000>".
+
+Catálogo (fora dele é recusado):
+{{catalogo}}
+
+Regras do pedido:
+- você pode escolher a VERSÃO de cada item (composer: versão EXATA);
+- a versão do PHP (8.4) e a do Laravel ({{tag}}) são as da rodada e NÃO mudam — pedido assim é recusado; dependência que o framework já instala também não muda de versão;
+- outro modelo julga se o pedido faz sentido para ESTA hipótese: peça o mínimo e justifique;
+- se o pedido for recusado, o seu PoC roda no lab padrão — escreva-o de modo que, sem o serviço, ele imprima ERRO_HARNESS dizendo o que faltou.
+No lab sob medida: cada serviço responde pelo nome (host `redis`, `mysql`, ...), as variáveis LAB_<SERVIÇO>_HOST / _PORT (e _USER / _PASSWORD / _DATABASE nos bancos) e LAB_HTTP_URL estão no ambiente; o autoload da biblioteca pedida já vem carregado, então continue com `require '/app/vendor/autoload.php';`. A rede alcança SÓ os containers do lab: nada de internet. Os bancos nascem VAZIOS e são apagados no fim.

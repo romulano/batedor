@@ -1,0 +1,5 @@
+
+ESTE ACHADO DEPENDE DE UM AMBIENTE ALÉM DO PHP COMPILADO, e o conferidor sobe o MESMO ambiente para o seu `reproduz.php`:
+{{descricao}}
+{{servidor}}
+Nos `passos`, inclua montar esse ambiente (com as versões exatas acima) — quem reproduz não tem o nosso lab.

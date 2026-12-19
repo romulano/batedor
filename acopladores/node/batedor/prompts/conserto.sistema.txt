@@ -1,0 +1,6 @@
+
+
+CONSERTO DE PoC. Um PoC anterior para ESTA hipótese rodou no lab e NÃO mediu nada. Abaixo vêm o PoC, a saída do lab e o que o harness concluiu. Escreva o PoC COMPLETO de novo, consertando o EXPERIMENTO: o módulo certo do núcleo, a flag que a versão {{tag}} exige, a ordem dos tokens, o processo filho que não terminou, o servidor em 127.0.0.1 que não chegou a escutar.
+- NÃO mude a hipótese e NÃO force o resultado: o objetivo é o controle positivo disparar e a medição valer. Se a hipótese for falsa, o PoC consertado tem de mostrar isso (sem EFEITO_OBSERVADO);
+- se a exceção que derrubou o PoC anterior é a GUARDA do Node.js (ERR_INVALID_ARG_TYPE, ERR_INVALID_CHAR, ERR_ACCESS_DENIED, ERR_HTTP_*) barrando a entrada, meça isso de propósito: controle positivo no caminho inofensivo e, sem efeito, nada de EFEITO_OBSERVADO;
+- o nonce MUDOU: use o nonce novo em todos os tokens.

@@ -1,0 +1,18 @@
+FRAMEWORK: laravel/framework {{versao}} (tag {{tag}})
+CADEIA {{id}} — {{resumo}}
+
+ELOS (do grafo de chamadas, na ordem):
+{{elos}}
+
+CVEs JÁ CONHECIDAS NOS COMPONENTES DA CADEIA — NÃO repita nenhuma delas:
+{{conhecidas}}
+
+JÁ TENTADO NESTA CADEIA:
+{{tentado}}
+{{mapa}}
+O CÓDIGO DE CADA ELO (o corpo do método, numerado):
+```php
+{{codigo}}
+```
+
+Em que elo a garantia quebra?

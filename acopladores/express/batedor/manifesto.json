@@ -1,0 +1,506 @@
+{
+ "batedor_acoplador": 1,
+ "nome": "express",
+ "versao": "1.0.0",
+ "tipo": "framework",
+ "titulo": "Express (expressjs/express, lib/)",
+ "linguagem": "javascript",
+ "depende": [
+  "node"
+ ],
+ "comandos": [
+  "manifesto",
+  "indexar",
+  "alcance",
+  "preparar-lab",
+  "executar",
+  "servidor",
+  "autoteste"
+ ],
+ "pendente": "o roteamento (router), o parser de query (qs), o body-parser, send e serve-static são pacotes separados: entram no lab (npm) e como sinks, mas o código deles não é indexado nem caçado aqui",
+ "repositorio": {
+  "nome": "expressjs/express",
+  "url": "https://github.com/expressjs/express.git",
+  "pacotes": [
+   "express"
+  ]
+ },
+ "ecossistema": {
+  "tipo": "npm",
+  "ghsa": "NPM"
+ },
+ "versoes": {
+  "politica": "ultima_estavel",
+  "tag": "^v(\\d+)\\.(\\d+)\\.(\\d+)$"
+ },
+ "fonte": {
+  "caminhos": [
+   "lib"
+  ],
+  "extensoes": [
+   ".js"
+  ]
+ },
+ "particao": {
+  "raiz": "",
+  "extensoes": [
+   ".js"
+  ],
+  "entradas_publicas": "^(?:express|application|request|response)\\.js$",
+  "max_entradas_publicas": 4
+ },
+ "indice": {
+  "ignorar": [
+   "/node_modules/",
+   "/test/",
+   "/examples/",
+   "/benchmarks/"
+  ],
+  "max_bytes": 2000000,
+  "sinks_de_funcao": [
+   "eval",
+   "Function",
+   "send",
+   "escapeHtml",
+   "encodeUrl",
+   "contentDisposition",
+   "sign",
+   "parseRange",
+   "proxyaddr",
+   "vary",
+   "serveStatic"
+  ]
+ },
+ "alcance": {
+  "referencia": "require\\('\\./([\\w/.-]+?)(?:\\.js)?'\\)",
+  "arquivo_da_classe": "lib/{caminho}.js",
+  "corte_sem_fim": 6000,
+  "herda": false,
+  "fontes": [
+   {
+    "lista": [
+     "lib/express.js"
+    ],
+    "nivel": "nucleo_http"
+   },
+   {
+    "arquivo": "lib/express.js",
+    "nivel": "nucleo_http"
+   },
+   {
+    "arquivo": "lib/application.js",
+    "nivel": "apoio"
+   },
+   {
+    "arquivo": "lib/response.js",
+    "nivel": "apoio"
+   },
+   {
+    "arquivo": "lib/request.js",
+    "nivel": "apoio"
+   }
+  ],
+  "niveis": {
+   "nucleo_http": "por onde toda requisição de toda aplicação Express passa (app, req, res)",
+   "apoio": "carregado pelo núcleo: utilitários, views"
+  }
+ },
+ "mapa": {
+  "pesos_alcance": {
+   "nucleo_http": 6,
+   "apoio": 3
+  },
+  "nota": {
+   "dado_externo": 3,
+   "sensivel": 2,
+   "historico_max": 3,
+   "so_contrato": -4,
+   "nao_classificado": 1
+  },
+  "sinais_externos": [
+   "recebe_requisicao",
+   "proxy_confiavel"
+  ],
+  "sinais": {
+   "recebe_requisicao": "\\breq\\.(?:query|params|body|headers|cookies|url|originalUrl|path|hostname|ip|protocol)\\b|\\bthis\\.(?:headers|url|query|connection|socket)\\b",
+   "proxy_confiavel": "trust proxy|\\bcompileTrust\\b|\\bproxyaddr\\b",
+   "arquivo_estatico": "\\bsendFile\\b|\\bdownload\\b|serve-static|\\bsend\\(\\s*(?:this\\.)?req\\b",
+   "template": "\\brender\\(|\\bView\\b|\\b__express\\b"
+  },
+  "sinks": [
+   {
+    "impacto": "path_traversal",
+    "regex": "\\bsendFile\\(|\\bsend\\(\\s*(?:this\\.)?req\\b|\\bpath\\.(?:resolve|join)\\(|\\bfs\\.(?:stat|readFile|createReadStream)(?:Sync)?\\("
+   },
+   {
+    "impacto": "open_redirect",
+    "regex": "\\.location\\(|\\.redirect\\(|\\bencodeUrl\\("
+   },
+   {
+    "impacto": "injecao_header",
+    "regex": "\\.setHeader\\(|\\bcontentDisposition\\(|\\bvary\\(|\\.links\\(|\\.append\\("
+   },
+   {
+    "impacto": "XSS",
+    "regex": "\\bescapeHtml\\(|text/html|\\.end\\(\\s*'<"
+   },
+   {
+    "impacto": "poluicao_prototipo",
+    "regex": "\\bqs\\.parse\\(|allowPrototypes|\\bmixin\\(|\\bObject\\.assign\\(|\\[\\s*['\"]__proto__['\"]\\s*\\]"
+   },
+   {
+    "impacto": "DoS",
+    "regex": "\\bnew\\s+RegExp\\(|\\bparseRange\\(|\\bqs\\.parse\\("
+   },
+   {
+    "impacto": "RCE",
+    "regex": "\\brequire\\(\\s*[a-zA-Z_$][\\w$]*\\s*\\)|\\beval\\(|\\bnew\\s+Function\\("
+   },
+   {
+    "impacto": "spoofing",
+    "regex": "\\bproxyaddr(?:\\.compile)?\\(|X-Forwarded|\\bcompileTrust\\("
+   },
+   {
+    "impacto": "crypto_fraca",
+    "regex": "\\bsign\\(|\\bunsign\\(|signedCookies"
+   }
+  ],
+  "entradas": [
+   "requisicao_http",
+   "query",
+   "corpo",
+   "cabecalho",
+   "cookie",
+   "caminho_url",
+   "arquivo_estatico",
+   "template",
+   "proxy",
+   "nenhuma"
+  ],
+  "entradas_externas": [
+   "requisicao_http",
+   "query",
+   "corpo",
+   "cabecalho",
+   "cookie",
+   "caminho_url"
+  ],
+  "impactos": [
+   "RCE",
+   "path_traversal",
+   "open_redirect",
+   "injecao_header",
+   "XSS",
+   "poluicao_prototipo",
+   "DoS",
+   "spoofing",
+   "crypto_fraca",
+   "vazamento_info",
+   "nenhum"
+  ],
+  "peso_impacto": {
+   "RCE": 5,
+   "path_traversal": 4,
+   "poluicao_prototipo": 3,
+   "XSS": 3,
+   "injecao_header": 3,
+   "spoofing": 3,
+   "crypto_fraca": 3,
+   "open_redirect": 2,
+   "DoS": 2,
+   "vazamento_info": 2,
+   "nenhum": 0
+  },
+  "sensivel": "(?:^|/)(?:request|response|application|view|utils)\\.js$|sendFile|redirect|cookie|trust|Header",
+  "separador_namespace": "/",
+  "orcamento_codigo": 38000,
+  "foco": {
+   "RCE": "nome de view/engine ou caminho vindo da requisição que chega a require/render",
+   "path_traversal": "caminho da requisição que escapa da raiz em res.sendFile/res.download (com root) ou express.static",
+   "open_redirect": "res.redirect/res.location que a documentação diz que valida e deixa passar host externo",
+   "injecao_header": "CR/LF ou valor que chega a cabeçalho por res.set/attachment/cookie/vary",
+   "XSS": "texto da requisição devolvido em HTML pelo próprio framework (redirect, erro padrão) sem escape",
+   "poluicao_prototipo": "chave __proto__/constructor da query, do corpo ou dos params que chega a objeto do framework",
+   "DoS": "custo que cresce com a requisição (Range, query aninhada, regex de rota) sem limite que a aplicação controle",
+   "spoofing": "req.ip/req.hostname/req.protocol falsificados por cabeçalho quando trust proxy não autoriza",
+   "crypto_fraca": "cookie assinado aceito sem a assinatura certa, comparação sem tempo constante",
+   "vazamento_info": "detalhe interno (stack, caminho, configuração) devolvido ao cliente em produção"
+  },
+  "classificador": {
+   "alvo": "do framework Express (lib/)",
+   "lote_max_arquivos": 40,
+   "lote_max_caracteres": 22000
+  }
+ },
+ "grafo": {
+  "alcance_de_entrada": [
+   "nucleo_http"
+  ],
+  "sinal_de_entrada": "recebe_requisicao",
+  "metodo_de_entrada": "handle",
+  "utilitarios": [
+   "utils"
+  ],
+  "genericos": [
+   "call",
+   "apply",
+   "bind",
+   "push",
+   "map",
+   "filter",
+   "forEach",
+   "emit",
+   "on",
+   "once",
+   "toString",
+   "valueOf",
+   "constructor",
+   "then",
+   "catch",
+   "slice",
+   "join",
+   "end",
+   "write",
+   "pipe",
+   "keys",
+   "indexOf",
+   "concat",
+   "toLowerCase",
+   "debug",
+   "deprecate"
+  ],
+  "sink_impacto": {
+   "eval": "RCE",
+   "function": "RCE",
+   "send": "path_traversal",
+   "escapehtml": "XSS",
+   "encodeurl": "open_redirect",
+   "contentdisposition": "injecao_header",
+   "sign": "crypto_fraca",
+   "parserange": "DoS",
+   "proxyaddr": "spoofing",
+   "vary": "injecao_header",
+   "servestatic": "path_traversal"
+  },
+  "sink_impacto_padrao": "path_traversal",
+  "auto_referencia": {
+   "this": "classe"
+  },
+  "este": "this",
+  "max_ambiguo": 3,
+  "profundidade": 4,
+  "max_entradas": 120,
+  "max_por_entrada": 4,
+  "max_cadeias": 40,
+  "componentes_minimos": 1,
+  "teto_corpo": 160,
+  "teto_corpo_elo": 120
+ },
+ "corpus": {
+  "prefixo_tag": "v",
+  "pacote_componente": "",
+  "componentes_por_titulo": [
+   "res.redirect",
+   "res.location",
+   "sendFile",
+   "static",
+   "query",
+   "router",
+   "cookie",
+   "trust proxy",
+   "body-parser",
+   "render"
+  ],
+  "caminho_componente": "^lib/(?P<c>[\\w-]+)\\.js$",
+  "prefixo_fonte": "lib/",
+  "prefixo_testes": "test/",
+  "ignorar_commits": [
+   "release",
+   "bump",
+   "deps:",
+   "docs:",
+   "build("
+  ],
+  "palavras_ignoradas": [
+   "express",
+   "expressjs",
+   "the",
+   "a",
+   "an",
+   "in",
+   "of",
+   "to",
+   "and",
+   "or",
+   "with",
+   "for",
+   "can",
+   "through",
+   "via",
+   "when",
+   "is",
+   "are",
+   "by",
+   "on",
+   "from",
+   "that",
+   "this",
+   "it",
+   "issue",
+   "vulnerability",
+   "security",
+   "fix",
+   "fixes",
+   "framework",
+   "node",
+   "js"
+  ],
+  "classes": [
+   {
+    "nome": "redirecionamento aberto",
+    "regex": "(?i)redirect|location"
+   },
+   {
+    "nome": "XSS",
+    "regex": "(?i)xss|cross-site|script"
+   },
+   {
+    "nome": "travessia / caminho",
+    "regex": "(?i)path|travers|sendfile|static"
+   },
+   {
+    "nome": "poluição de protótipo",
+    "regex": "(?i)prototype|__proto__"
+   },
+   {
+    "nome": "negação de serviço",
+    "regex": "(?i)denial|dos\\b|redos|regular expression"
+   },
+   {
+    "nome": "injeção de cabeçalho",
+    "regex": "(?i)header|crlf|response splitting"
+   },
+   {
+    "nome": "falsificação de origem/IP",
+    "regex": "(?i)trust proxy|x-forwarded|spoof"
+   }
+  ],
+  "extras_retro": []
+ },
+ "integridade": {
+  "arquivo_fonte": "([\\p{L}\\p{N}_./-]+\\.(?:js|mjs|cjs|jsx|ts|tsx))",
+  "metodo": ":\\s*([\\p{L}\\p{N}_$]+)\\s*\\(?",
+  "classe_declarada": "(?i)\\bclass\\s+([\\p{L}\\p{N}_$]+)",
+  "classe_duble": "(?i)\\bclass\\s+([\\p{L}\\p{N}_$]*(?:Fake|Falso|Duble|Dubl[eê]|Stub|Mock|Spy|Dummy|Recording|Gravador|Espi[ãa]o|Simulad[\\p{L}\\p{N}_]*)[\\p{L}\\p{N}_$]*)",
+  "atribuicao": "(?:const|let|var)\\s+([\\p{L}\\p{N}_$]+)\\s*=\\s*new\\s+([\\p{L}\\p{N}_$.]+)\\s*\\(",
+  "saida_duble": "(?i)(?:^|[^\\p{L}\\p{N}_])(?:duble|dubl[eê]|fake|stub|mock|gravador|simulad[\\p{L}\\p{N}_]*|em[- ]mem[óo]ria|jest\\.fn|sinon|nock)(?:$|[^\\p{L}\\p{N}_])",
+  "constroi_acusada": "new\\s+[\\p{L}\\p{N}_$.]*\\b%s\\s*\\(([^;]{0,400})",
+  "usa_variavel": "\\b%s\\b",
+  "constroi_declarada": "new\\s+%s\\s*\\("
+ },
+ "ineditismo": {
+  "pacote": "express",
+  "termo_nvd": "express",
+  "changelogs": [
+   "History.md"
+  ],
+  "genericas": [
+   "express",
+   "req",
+   "res",
+   "app",
+   "next",
+   "node",
+   "js",
+   "lib",
+   "utils"
+  ]
+ },
+ "severidade": {
+  "partes_rebaixadas": [
+   "test",
+   "examples",
+   "benchmarks"
+  ]
+ },
+ "sentinela": {
+  "tags": {
+   "linguagem": "javascript",
+   "framework": "express"
+  },
+  "tag_versao": "framework-version",
+  "versao_linguagem": {
+   "arquivo": "package.json",
+   "chave": [
+    "engines",
+    "node"
+   ]
+  }
+ },
+ "lab": {
+  "modo": "projeto_npm",
+  "runtime": "Node.js 24 (imagem do acoplador node); o Express da tag em /app com as dependências de produção do npm",
+  "linguagem_poc": "javascript",
+  "extensao_poc": ".js",
+  "inicio_poc": "'use strict';",
+  "falhas_poc": [
+   "ERRO_HARNESS",
+   "SyntaxError:",
+   "ReferenceError:",
+   "TypeError:",
+   "Error: Cannot find module",
+   "RangeError: Maximum call stack",
+   "EADDRINUSE"
+  ],
+  "sinais_de_queda": [
+   "Segmentation fault",
+   "FATAL ERROR",
+   "Aborted",
+   "Assertion failed",
+   "core dumped"
+  ],
+  "codigos_rodou": [
+   0
+  ],
+  "tempo_preparo_s": 900,
+  "tempo_poc_s": 120,
+  "conferir": {
+   "classe": "express",
+   "constante": "package.json version"
+  },
+  "porta_http": 8000,
+  "max_workers": 1,
+  "max_servicos": 0,
+  "max_extensoes": 0,
+  "servicos": [],
+  "extensoes": {},
+  "intocaveis_texto": "a versão do Node.js e a do Express são as da rodada e não mudam",
+  "controles": {
+   "positivo": "controle/positivo.js",
+   "negativo": "controle/negativo.js",
+   "harness": "controle/harness.js",
+   "rede": "controle/rede.js",
+   "trivial": "controle/trivial.js"
+  }
+ },
+ "prompts": {
+  "hipotese.sistema": "prompts/hipotese.sistema.txt",
+  "hipotese.pedido": "prompts/hipotese.pedido.txt",
+  "hipotese_cadeia.sistema": "prompts/hipotese_cadeia.sistema.txt",
+  "hipotese_cadeia.pedido": "prompts/hipotese_cadeia.pedido.txt",
+  "revisor.sistema": "prompts/revisor.sistema.txt",
+  "revisor.pedido": "prompts/revisor.pedido.txt",
+  "comprovador.sistema": "prompts/comprovador.sistema.txt",
+  "comprovador.pedido": "prompts/comprovador.pedido.txt",
+  "conserto.sistema": "prompts/conserto.sistema.txt",
+  "conserto.pedido": "prompts/conserto.pedido.txt",
+  "refutador.sistema": "prompts/refutador.sistema.txt",
+  "refutador.pedido": "prompts/refutador.pedido.txt",
+  "ameaca.sistema": "prompts/ameaca.sistema.txt",
+  "ameaca.pedido": "prompts/ameaca.pedido.txt",
+  "ameaca.alerta": "prompts/ameaca.alerta.txt",
+  "reprodutor.sistema": "prompts/reprodutor.sistema.txt",
+  "reprodutor.pedido": "prompts/reprodutor.pedido.txt",
+  "reprodutor.ambiente": "prompts/reprodutor.ambiente.txt"
+ }
+}

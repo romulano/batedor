@@ -1,0 +1,96 @@
+# Batedor — tudo em container. Configuração em .env (modelo: .env.exemplo).
+#
+#   web           site + API. NÃO tem Docker nem rede com o proxy.
+#   worker        executa jobs; cria containers SÓ pelo proxy-docker.
+#   proxy-docker  único com o socket; filtra a API do Docker (recusa por padrão).
+#
+# Redes:
+#   web     só para publicar a porta do site no loopback do host.
+#   docker  interna (sem internet): worker <-> proxy-docker.
+#   saida   internet do worker (clone de repositório, OSV/GHSA — fases seguintes).
+#   alfred  rede externa onde o alfred atende (configurável).
+
+name: batedor
+
+x-base: &base
+  image: batedor:${BATEDOR_VERSAO:-dev}
+  build:
+    context: .
+    args:
+      VERSAO: ${BATEDOR_VERSAO:-dev}
+  user: "${BATEDOR_UID:?defina BATEDOR_UID no .env}:${BATEDOR_GID:?defina BATEDOR_GID no .env}"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=64m"]
+  init: true
+  restart: unless-stopped
+  environment: &ambiente
+    BATEDOR_LOG: ${BATEDOR_LOG:-info}
+
+services:
+  web:
+    <<: *base
+    command: ["web"]
+    environment:
+      <<: *ambiente
+      BATEDOR_DADOS: /dados
+      BATEDOR_WEB_ESCUTA: ":8080"
+      BATEDOR_WEB_HOSTS: "127.0.0.1:${BATEDOR_PORTA_WEB:?},localhost:${BATEDOR_PORTA_WEB:?}"
+    volumes:
+      - "${BATEDOR_DADOS_HOST:?defina BATEDOR_DADOS_HOST no .env}:/dados"
+    ports:
+      - "127.0.0.1:${BATEDOR_PORTA_WEB:?defina BATEDOR_PORTA_WEB no .env}:8080"
+    networks: [web]
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/batedor", "saude", "--url", "http://127.0.0.1:8080/saude"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    <<: *base
+    command: ["worker"]
+    environment:
+      <<: *ambiente
+      BATEDOR_DADOS: /dados
+      BATEDOR_DOCKER_URL: "http://proxy-docker:2375"
+      BATEDOR_ALFRED_URL: "${BATEDOR_ALFRED_URL:?defina BATEDOR_ALFRED_URL no .env}"
+      BATEDOR_IMAGEM: "batedor:${BATEDOR_VERSAO:-dev}"
+      BATEDOR_WORKER_NOME: worker
+      # o worker monta subpastas dos dados nos containers de acoplador: precisa do caminho no host
+      BATEDOR_DADOS_HOST: "${BATEDOR_DADOS_HOST:?}"
+    volumes:
+      - "${BATEDOR_DADOS_HOST:?}:/dados"
+    networks: [docker, saida, alfred]
+    depends_on:
+      proxy-docker:
+        condition: service_healthy
+
+  proxy-docker:
+    <<: *base
+    command: ["proxy-docker"]
+    group_add: ["${BATEDOR_DOCKER_GID:?defina BATEDOR_DOCKER_GID no .env}"]
+    environment:
+      <<: *ambiente
+      BATEDOR_PROXY_ESCUTA: ":2375"
+      BATEDOR_PROXY_SOCKET: /var/run/docker.sock
+      BATEDOR_PROXY_MONTAGENS: "${BATEDOR_DADOS_HOST:?}"
+      BATEDOR_PROXY_IMAGENS_PULL: "${BATEDOR_PROXY_IMAGENS_PULL:-}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [docker]
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/batedor", "saude", "--url", "http://127.0.0.1:2375/_ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+networks:
+  web: {}
+  docker:
+    internal: true
+  saida: {}
+  alfred:
+    external: true
+    name: ${BATEDOR_REDE_ALFRED:?defina BATEDOR_REDE_ALFRED no .env}

@@ -1,0 +1,124 @@
+{
+ "esqueleto_arquivos": 12,
+ "indice_arquivos": 11,
+ "ausentes_do_indice": [
+  "lib/internal/deps/cjs-module-lexer/lexer.js"
+ ],
+ "simbolos_presentes": [
+  "lib/_http_server::parserOnIncoming",
+  "Server::close",
+  "ServerResponse::setHeader",
+  "lib/internal/process/permission::has",
+  "lib/internal/url::pathToFileURL",
+  "lib/internal/util::isError",
+  "FileURL::canParse",
+  "URL",
+  "Server::constructor"
+ ],
+ "chamadas_presentes": [
+  {
+   "de_fqn": "lib/_http_server::parserOnIncoming",
+   "nome_chamado": "lib/_http_server::handleExpect",
+   "sobre": "estatico"
+  },
+  {
+   "de_fqn": "Server::close",
+   "nome_chamado": "closeIdleConnections",
+   "sobre": "variavel",
+   "propriedade": "this"
+  },
+  {
+   "de_fqn": "lib/child_process::execSync",
+   "nome_chamado": "spawnSync",
+   "sobre": "global"
+  },
+  {
+   "de_fqn": "ChildProcess::kill",
+   "nome_chamado": "kill",
+   "sobre": "propriedade",
+   "propriedade": "_handle"
+  },
+  {
+   "de_fqn": "lib/internal/process/permission::has",
+   "nome_chamado": "validateString",
+   "sobre": "variavel",
+   "propriedade": "{importado}"
+  },
+  {
+   "de_fqn": "Server::constructor",
+   "nome_chamado": "on",
+   "sobre": "variavel",
+   "propriedade": "this"
+  }
+ ],
+ "alcance": {
+  "lib/_http_server.js": "nucleo_http",
+  "lib/http.js": "nucleo_http",
+  "lib/internal/http.js": "nucleo_http",
+  "lib/internal/url.js": "nucleo_http",
+  "lib/internal/process/permission.js": "permissao",
+  "lib/child_process.js": "permissao",
+  "lib/internal/errors.js": "boot",
+  "lib/internal/util.js": "boot"
+ },
+ "sinais": {
+  "lib/_http_server.js": [
+   "recebe_requisicao"
+  ],
+  "lib/internal/process/permission.js": [
+   "permissao"
+  ],
+  "lib/internal/url.js": [
+   "caminho_de_usuario"
+  ],
+  "lib/internal/util.js": []
+ },
+ "sinks": {
+  "lib/_http_server.js": [
+   "injecao_header"
+  ],
+  "lib/child_process.js": [
+   "RCE"
+  ],
+  "lib/internal/process/permission.js": [
+   "bypass_permissao"
+  ],
+  "lib/internal/deps/cjs-module-lexer/lexer.js": [
+   "RCE"
+  ],
+  "lib/internal/errors.js": []
+ },
+ "extends": {
+  "lib/child_process.js": [
+   "EventEmitter"
+  ],
+  "lib/internal/url.js": [
+   "URL"
+  ],
+  "lib/internal/errors.js": [
+   "Error"
+  ]
+ },
+ "metodos_publicos": {
+  "lib/_http_server.js": [
+   "Server(options, requestListener)",
+   "close()",
+   "closeIdleConnections()",
+   "parserOnIncoming(server, socket, state, req, keepAlive)",
+   "handleExpect(server, req)",
+   "setHeader(name, value)",
+   "writeHead(statusCode, reason)"
+  ],
+  "lib/internal/url.js": [
+   "href()",
+   "toString()",
+   "static canParse(input)",
+   "fileURLToPath(path)",
+   "pathToFileURL(filepath, options)"
+  ],
+  "lib/internal/process/permission.js": [
+   "isEnabled()",
+   "has(scope, reference)"
+  ]
+ }
+}

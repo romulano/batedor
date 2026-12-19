@@ -1,0 +1,694 @@
+{
+ "batedor_acoplador": 1,
+ "nome": "laravel",
+ "versao": "1.0.0",
+ "tipo": "framework",
+ "titulo": "Laravel (laravel/framework)",
+ "linguagem": "php",
+ "depende": [
+  "php"
+ ],
+ "comandos": [
+  "manifesto",
+  "indexar",
+  "alcance",
+  "preparar-lab",
+  "executar",
+  "servidor",
+  "autoteste"
+ ],
+ "repositorio": {
+  "nome": "laravel/framework",
+  "url": "https://github.com/laravel/framework.git",
+  "pacotes": [
+   "laravel/framework",
+   "illuminate/*"
+  ]
+ },
+ "ecossistema": {
+  "tipo": "packagist",
+  "ghsa": "COMPOSER"
+ },
+ "versoes": {
+  "politica": "majors_com_suporte",
+  "tag": "^v(\\d+)\\.(\\d+)\\.(\\d+)$",
+  "suporte": {
+   "fonte": "https://laravel.com/docs/releases",
+   "capturado_em": "2026-11-24",
+   "envelhece_em_dias": 90,
+   "tabela": [
+    {
+     "versao": "10",
+     "php": "8.1 - 8.3",
+     "seguranca_ate": "2025-02-04"
+    },
+    {
+     "versao": "11",
+     "php": "8.2 - 8.4",
+     "seguranca_ate": "2026-03-12"
+    },
+    {
+     "versao": "12",
+     "php": "8.2 - 8.5",
+     "seguranca_ate": "2027-02-24"
+    },
+    {
+     "versao": "13",
+     "php": "8.3 - 8.5",
+     "seguranca_ate": "2028-03-17"
+    }
+   ]
+  }
+ },
+ "fonte": {
+  "caminhos": [
+   "src/Illuminate"
+  ],
+  "extensoes": [
+   ".php"
+  ]
+ },
+ "particao": {
+  "raiz": "src/Illuminate",
+  "extensoes": [
+   ".php"
+  ],
+  "entradas_publicas": "(Facade|ServiceProvider|Manager|Factory)\\.php$",
+  "max_entradas_publicas": 6
+ },
+ "indice": {
+  "ignorar": [
+   "/vendor/",
+   "/node_modules/",
+   "/.git/",
+   "/tests/",
+   "/test/",
+   "/Tests/",
+   "/fixtures/",
+   "/stubs/"
+  ],
+  "max_bytes": 2000000,
+  "sinks_de_funcao": [
+   "eval",
+   "assert",
+   "call_user_func",
+   "call_user_func_array",
+   "create_function",
+   "system",
+   "exec",
+   "shell_exec",
+   "passthru",
+   "proc_open",
+   "popen",
+   "pcntl_exec",
+   "include",
+   "include_once",
+   "require",
+   "require_once",
+   "file_put_contents",
+   "fwrite",
+   "fputs",
+   "unlink",
+   "rename",
+   "copy",
+   "mkdir",
+   "rmdir",
+   "file_get_contents",
+   "fopen",
+   "readfile",
+   "highlight_file",
+   "show_source",
+   "unserialize",
+   "yaml_parse",
+   "extract",
+   "putenv",
+   "mail",
+   "header",
+   "mysqli_query",
+   "pg_query",
+   "sqlite_query",
+   "preg_replace"
+  ]
+ },
+ "alcance": {
+  "referencia": "\\\\?(Illuminate\\\\[\\w\\\\]+)::class",
+  "arquivo_da_classe": "src/{caminho}.php",
+  "fim_do_metodo": "\\n    (?:public|protected|private) function ",
+  "corte_sem_fim": 6000,
+  "herda": true,
+  "fontes": [
+   {
+    "arquivo": "src/Illuminate/Foundation/Configuration/Middleware.php",
+    "metodo": "getGlobalMiddleware",
+    "nivel": "global_padrao"
+   },
+   {
+    "arquivo": "src/Illuminate/Foundation/Configuration/Middleware.php",
+    "metodo": "getMiddlewareGroups",
+    "nivel": "grupo_padrao"
+   },
+   {
+    "arquivo": "src/Illuminate/Foundation/Configuration/Middleware.php",
+    "metodo": "defaultAliases",
+    "nivel": "alias_padrao"
+   },
+   {
+    "arquivo": "src/Illuminate/Support/DefaultProviders.php",
+    "nivel": "provider_padrao"
+   },
+   {
+    "lista": [
+     "src/Illuminate/Foundation/Http/Kernel.php",
+     "src/Illuminate/Http/Request.php",
+     "src/Illuminate/Routing/Router.php",
+     "src/Illuminate/Routing/Route.php",
+     "src/Illuminate/Routing/RouteCollection.php",
+     "src/Illuminate/Pipeline/Pipeline.php",
+     "src/Illuminate/Routing/Pipeline.php",
+     "src/Illuminate/Http/Concerns/InteractsWithInput.php",
+     "src/Illuminate/Foundation/Http/FormRequest.php"
+    ],
+    "nivel": "nucleo_http"
+   }
+  ],
+  "niveis": {
+   "global_padrao": "roda em TODA requisição de uma aplicação nova",
+   "nucleo_http": "por onde toda requisição HTTP passa, por construção",
+   "grupo_padrao": "grupo de middleware padrão (web/api)",
+   "provider_padrao": "service provider carregado por padrão",
+   "alias_padrao": "alias de middleware registrado por padrão"
+  }
+ },
+ "mapa": {
+  "pesos_alcance": {
+   "global_padrao": 6,
+   "nucleo_http": 5,
+   "grupo_padrao": 4,
+   "provider_padrao": 2,
+   "alias_padrao": 2
+  },
+  "nota": {
+   "dado_externo": 3,
+   "sensivel": 2,
+   "historico_max": 3,
+   "so_contrato": -4,
+   "nao_classificado": 1
+  },
+  "sinais_externos": [
+   "recebe_request",
+   "superglobal",
+   "middleware"
+  ],
+  "sinais": {
+   "recebe_request": "\\bRequest\\s+\\$\\w+|\\$request->",
+   "superglobal": "\\$_(?:GET|POST|COOKIE|SERVER|FILES|REQUEST)\\b",
+   "middleware": "function\\s+handle\\s*\\(\\s*\\$request\\s*,\\s*Closure\\s+\\$next"
+  },
+  "sinks": [
+   {
+    "impacto": "desserializacao",
+    "regex": "\\bunserialize\\s*\\("
+   },
+   {
+    "impacto": "RCE",
+    "regex": "\\b(?:eval|assert|create_function)\\s*\\("
+   },
+   {
+    "impacto": "RCE",
+    "regex": "\\b(?:exec|shell_exec|system|passthru|proc_open|popen|pcntl_exec)\\s*\\("
+   },
+   {
+    "impacto": "RCE",
+    "regex": "\\b(?:include|require)(?:_once)?\\s*[\\(\\$]"
+   },
+   {
+    "impacto": "SQLi",
+    "regex": "(?:whereRaw|selectRaw|orderByRaw|havingRaw|groupByRaw|fromRaw|DB::raw|->raw)\\s*\\("
+   },
+   {
+    "impacto": "path_traversal",
+    "regex": "\\b(?:file_put_contents|fopen|unlink|rename|copy|readfile|file_get_contents|symlink|move_uploaded_file)\\s*\\("
+   },
+   {
+    "impacto": "DoS",
+    "regex": "\\bpreg_(?:match|match_all|replace|replace_callback|split)\\s*\\(\\s*(?:\\$|['\"][^'\"]{0,12}['\"]\\s*\\.\\s*\\$)"
+   },
+   {
+    "impacto": "injecao_header",
+    "regex": "\\bheader\\s*\\("
+   },
+   {
+    "impacto": "SSRF",
+    "regex": "\\b(?:curl_exec|fsockopen|stream_socket_client)\\s*\\("
+   },
+   {
+    "impacto": "crypto_fraca",
+    "regex": "\\b(?:openssl_\\w+|hash_hmac|hash_equals|mt_rand|crypt|password_verify)\\s*\\("
+   },
+   {
+    "impacto": "mass_assignment",
+    "regex": "\\b(?:extract|parse_str)\\s*\\("
+   }
+  ],
+  "entradas": [
+   "requisicao_http",
+   "middleware",
+   "roteamento",
+   "validacao",
+   "autenticacao",
+   "autorizacao",
+   "sessao_cookie",
+   "upload_arquivo",
+   "banco_consulta",
+   "view_template",
+   "fila_job",
+   "cache",
+   "serializacao",
+   "criptografia",
+   "e_mail",
+   "console",
+   "configuracao",
+   "nenhuma"
+  ],
+  "entradas_externas": [
+   "requisicao_http",
+   "middleware",
+   "roteamento",
+   "validacao",
+   "autenticacao",
+   "autorizacao",
+   "sessao_cookie",
+   "upload_arquivo"
+  ],
+  "impactos": [
+   "RCE",
+   "desserializacao",
+   "SQLi",
+   "bypass_autenticacao",
+   "bypass_autorizacao",
+   "SSRF",
+   "path_traversal",
+   "XSS",
+   "DoS",
+   "open_redirect",
+   "injecao_header",
+   "vazamento_info",
+   "mass_assignment",
+   "crypto_fraca",
+   "nenhum"
+  ],
+  "peso_impacto": {
+   "RCE": 5,
+   "desserializacao": 5,
+   "SQLi": 4,
+   "bypass_autenticacao": 4,
+   "bypass_autorizacao": 4,
+   "SSRF": 3,
+   "path_traversal": 3,
+   "XSS": 3,
+   "crypto_fraca": 3,
+   "DoS": 2,
+   "open_redirect": 2,
+   "injecao_header": 2,
+   "vazamento_info": 2,
+   "mass_assignment": 2,
+   "nenhum": 0
+  },
+  "sensivel": "(?i)/(?:Auth|Encryption|Hashing|Session|Cookie|Validation)/|Password|Token|Signature|Signed|Csrf|Forgery|Crypt|Hash|Guard|Gate|Polic|Verif|Trust|Throttl|RateLimit|UrlGenerator|Redirect",
+  "separador_namespace": "\\",
+  "orcamento_codigo": 38000,
+  "foco": {
+   "DoS": "custo que cresce com tamanho/aninhamento/quantidade da entrada (laço aninhado, concatenação por chave, regex com backtracking, recursão sem teto, sem limite de bytes)",
+   "SQLi": "valor do usuário que chega a SQL bruto (`*Raw`, `DB::raw`, nome de coluna/ordem, operador, JSON path) sem bind",
+   "desserializacao": "dado externo que chega a `unserialize`/payload criptografado sem `allowed_classes` ou com chave previsível",
+   "RCE": "entrada que escolhe caminho de include, nome de classe/método chamado ou comando",
+   "bypass_autenticacao": "comparação frouxa, tipo não-string aceito como credencial, caminho que pula o guard",
+   "bypass_autorizacao": "decisão de permissão que depende de dado que o cliente controla",
+   "path_traversal": "nome de arquivo do usuário em disco sem normalizar `..`, NUL ou link",
+   "XSS": "saída para HTML sem escape (página de erro, componente, diretiva Blade)",
+   "SSRF": "URL do usuário que o servidor busca",
+   "crypto_fraca": "assinatura/MAC comparada sem tempo constante, chave/IV previsível, parâmetro excluído da assinatura",
+   "open_redirect": "destino de redirect vindo de header/parâmetro",
+   "injecao_header": "valor do usuário em header de resposta sem CR/LF tratado",
+   "vazamento_info": "detalhe interno exposto em erro, log ou resposta",
+   "mass_assignment": "atributos preenchidos em massa a partir da requisição"
+  },
+  "classificador": {
+   "alvo": "do framework Laravel",
+   "lote_max_arquivos": 40,
+   "lote_max_caracteres": 22000
+  }
+ },
+ "grafo": {
+  "alcance_de_entrada": [
+   "global_padrao",
+   "grupo_padrao",
+   "nucleo_http"
+  ],
+  "sinal_de_entrada": "middleware",
+  "metodo_de_entrada": "handle",
+  "utilitarios": [
+   "Support",
+   "Collections",
+   "Macroable",
+   "Conditionable",
+   "Contracts"
+  ],
+  "genericos": [
+   "get",
+   "set",
+   "has",
+   "make",
+   "handle",
+   "__construct",
+   "__invoke",
+   "__call",
+   "all",
+   "first",
+   "toArray",
+   "count",
+   "offsetGet",
+   "offsetSet",
+   "getName",
+   "value",
+   "each",
+   "map",
+   "filter",
+   "merge",
+   "push",
+   "put",
+   "pull",
+   "forget",
+   "only",
+   "except",
+   "keys"
+  ],
+  "sink_impacto": {
+   "unserialize": "desserializacao",
+   "eval": "RCE",
+   "assert": "RCE",
+   "system": "RCE",
+   "exec": "RCE",
+   "shell_exec": "RCE",
+   "passthru": "RCE",
+   "proc_open": "RCE",
+   "popen": "RCE",
+   "pcntl_exec": "RCE",
+   "include": "RCE",
+   "require": "RCE",
+   "include_once": "RCE",
+   "require_once": "RCE",
+   "call_user_func": "RCE",
+   "call_user_func_array": "RCE",
+   "create_function": "RCE",
+   "extract": "mass_assignment",
+   "putenv": "RCE",
+   "header": "injecao_header",
+   "mail": "injecao_header",
+   "preg_replace": "DoS",
+   "yaml_parse": "desserializacao",
+   "mysqli_query": "SQLi",
+   "pg_query": "SQLi",
+   "sqlite_query": "SQLi"
+  },
+  "sink_impacto_padrao": "path_traversal",
+  "auto_referencia": {
+   "self": "classe",
+   "static": "classe",
+   "parent": "pai"
+  },
+  "este": "this",
+  "max_ambiguo": 3,
+  "profundidade": 4,
+  "max_entradas": 200,
+  "max_por_entrada": 4,
+  "max_cadeias": 60,
+  "componentes_minimos": 2,
+  "teto_corpo": 200,
+  "teto_corpo_elo": 160
+ },
+ "corpus": {
+  "prefixo_tag": "v",
+  "pacote_componente": "^illuminate/(?P<c>[\\w-]+)$",
+  "componentes_por_titulo": [
+   "Database",
+   "Validation",
+   "Routing",
+   "View",
+   "Encryption",
+   "Cookie",
+   "Session",
+   "Auth",
+   "Mail",
+   "Queue",
+   "Cache",
+   "Filesystem",
+   "Http",
+   "Console",
+   "Broadcasting",
+   "Hashing",
+   "Notifications",
+   "Pagination",
+   "Redis",
+   "Support",
+   "Testing"
+  ],
+  "caminho_componente": "^src/Illuminate/(?P<c>[\\w-]+)/",
+  "prefixo_fonte": "src/",
+  "prefixo_testes": "tests/",
+  "ignorar_commits": [
+   "update version",
+   "update changelog"
+  ],
+  "palavras_ignoradas": [
+   "laravel",
+   "the",
+   "a",
+   "an",
+   "in",
+   "of",
+   "to",
+   "and",
+   "or",
+   "with",
+   "for",
+   "can",
+   "through",
+   "via",
+   "when",
+   "is",
+   "are",
+   "by",
+   "on",
+   "from",
+   "that",
+   "this",
+   "it",
+   "framework",
+   "illuminate",
+   "issue",
+   "vulnerability",
+   "security",
+   "fix",
+   "fixes"
+  ],
+  "classes": [
+   {
+    "nome": "bypass de autenticação/guarda",
+    "regex": "bypass|authentication|guard|authoriz"
+   },
+   {
+    "nome": "XSS / escape incompleto",
+    "regex": "\\bxss\\b|cross[- ]site script|escap|html"
+   },
+   {
+    "nome": "injeção de SQL",
+    "regex": "sql|injection"
+   },
+   {
+    "nome": "desserialização",
+    "regex": "deserializ|unserializ|gadget"
+   },
+   {
+    "nome": "travessia / arquivo",
+    "regex": "path travers|directory|file|upload"
+   },
+   {
+    "nome": "redirecionamento aberto",
+    "regex": "redirect"
+   },
+   {
+    "nome": "exposição de informação",
+    "regex": "disclos|leak|expos|debug"
+   },
+   {
+    "nome": "negação de serviço",
+    "regex": "denial|dos\\b|exhaust|regex"
+   },
+   {
+    "nome": "validação / tipo",
+    "regex": "valid|type juggl|non-string|cast"
+   },
+   {
+    "nome": "destruição de dado",
+    "regex": "destruct|delete|truncat|mass assign"
+   }
+  ],
+  "extras_retro": [
+   {
+    "cve": "GHSA-8h64-cpq2-9h2g",
+    "titulo": "DoS por chave JSON amplificada no TransformsRequest",
+    "arquivo": "src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+    "versoes_afetadas": "<12.74.0|>=13.0.0,<13.38.0",
+    "fonte": "advisory de 23/11/2026, posterior ao espelho de 09/11"
+   }
+  ]
+ },
+ "integridade": {
+  "arquivo_fonte": "([\\p{L}\\p{N}_./-]+\\.php)",
+  "metodo": ":\\s*([\\p{L}\\p{N}_]+)\\s*\\(?",
+  "classe_declarada": "(?i)\\bclass\\s+([\\p{L}\\p{N}_]+)",
+  "classe_duble": "(?i)\\bclass\\s+([\\p{L}\\p{N}_]*(?:Fake|Falso|Duble|Dubl[eê]|Stub|Mock|Spy|Dummy|Recording|Gravador|Espi[ãa]o|Simulad[\\p{L}\\p{N}_]*)[\\p{L}\\p{N}_]*)",
+  "atribuicao": "\\$([\\p{L}\\p{N}_]+)\\s*=\\s*new\\s+\\\\?([\\p{L}\\p{N}_]+)\\s*\\(",
+  "saida_duble": "(?i)(?:^|[^\\p{L}\\p{N}_])(?:duble|dubl[eê]|fake|stub|mock|gravador|simulad[\\p{L}\\p{N}_]*|em[- ]mem[óo]ria)(?:$|[^\\p{L}\\p{N}_])",
+  "constroi_acusada": "new\\s+[\\p{L}\\p{N}_\\\\]*\\b%s\\s*\\(([^;]{0,400})",
+  "usa_variavel": "\\$%s\\b",
+  "constroi_declarada": "new\\s+\\\\?%s\\s*\\("
+ },
+ "severidade": {
+  "partes_rebaixadas": [
+   "Testing",
+   "Console"
+  ]
+ },
+ "lab": {
+  "runtime": "PHP 8.4 (imagem do acoplador php)",
+  "linguagem_poc": "php",
+  "extensao_poc": ".php",
+  "inicio_poc": "<?php",
+  "falhas_poc": [
+   "Fatal error",
+   "PHP Fatal",
+   "Parse error",
+   "PHP Parse",
+   "ERRO_HARNESS",
+   "Uncaught",
+   "PHP Warning"
+  ],
+  "codigos_rodou": [
+   0,
+   255
+  ],
+  "tempo_preparo_s": 2400,
+  "tempo_poc_s": 120,
+  "conferir": {
+   "classe": "Illuminate\\Foundation\\Application",
+   "constante": "VERSION"
+  },
+  "porta_http": 8000,
+  "max_workers": 32,
+  "max_servicos": 3,
+  "max_extensoes": 3,
+  "servicos": [
+   "redis",
+   "memcached",
+   "mysql",
+   "mariadb",
+   "postgres",
+   "mailpit"
+  ],
+  "extensoes": {
+   "redis": "phpredis 6.1.0 (cliente Redis em C)",
+   "igbinary": "igbinary 3.2.16 (serializador binário)",
+   "apcu": "APCu 5.1.24 (cache em memória do processo)",
+   "memcached": "memcached 3.3.0 (cliente Memcached)",
+   "pdo_mysql": "PDO para MySQL/MariaDB",
+   "pdo_pgsql": "PDO para PostgreSQL",
+   "bcmath": "aritmética de precisão arbitrária",
+   "intl": "internacionalização (ICU)",
+   "pcntl": "processos e sinais",
+   "sockets": "sockets de baixo nível",
+   "zip": "ZipArchive",
+   "gd": "imagens (PNG)",
+   "exif": "metadados EXIF"
+  },
+  "pacotes": {
+   "gerenciador": "composer",
+   "max": 4,
+   "nome": "^[a-z0-9]([_.-]?[a-z0-9]+)*/[a-z0-9](([_.]|-{1,2})?[a-z0-9]+)*$",
+   "versao": "^v?[0-9]+(\\.[0-9]+){1,3}(-[A-Za-z0-9.]+)?$",
+   "intocaveis": "^(php(-64bit)?|laravel/framework|illuminate/.+|ext-.+|lib-.+|composer(-plugin|-runtime)?-api)$"
+  },
+  "intocaveis_texto": "a versão do PHP e a do Laravel são as da rodada e não mudam; dependência que o framework já instala também não muda de versão",
+  "controles": {
+   "positivo": "controle/positivo.php",
+   "negativo": "controle/negativo.php",
+   "harness": "controle/harness.php",
+   "rede": "controle/rede.php",
+   "sob_medida": "controle/sob-medida.php",
+   "servidor": "controle/servidor.php"
+  },
+  "controle_sob_medida": {
+   "servicos": {
+    "redis": "7-alpine"
+   },
+   "extensoes": [
+    "redis"
+   ],
+   "composer": {
+    "predis/predis": "2.2.2"
+   },
+   "http": {
+    "workers": 4
+   }
+  }
+ },
+ "sentinela": {
+  "tags": {
+   "framework": "laravel",
+   "linguagem": "php"
+  },
+  "tag_versao": "framework-version",
+  "versao_linguagem": {
+   "arquivo": "composer.json",
+   "chave": [
+    "require",
+    "php"
+   ]
+  }
+ },
+ "prompts": {
+  "hipotese.sistema": "prompts/hipotese.sistema.txt",
+  "hipotese.pedido": "prompts/hipotese.pedido.txt",
+  "hipotese_cadeia.sistema": "prompts/hipotese_cadeia.sistema.txt",
+  "hipotese_cadeia.pedido": "prompts/hipotese_cadeia.pedido.txt",
+  "revisor.sistema": "prompts/revisor.sistema.txt",
+  "revisor.pedido": "prompts/revisor.pedido.txt",
+  "comprovador.sistema": "prompts/comprovador.sistema.txt",
+  "comprovador.pedido": "prompts/comprovador.pedido.txt",
+  "comprovador.sob_medida": "prompts/comprovador.sob_medida.txt",
+  "conserto.sistema": "prompts/conserto.sistema.txt",
+  "conserto.pedido": "prompts/conserto.pedido.txt",
+  "juiz_lab.sistema": "prompts/juiz_lab.sistema.txt",
+  "juiz_lab.pedido": "prompts/juiz_lab.pedido.txt",
+  "refutador.sistema": "prompts/refutador.sistema.txt",
+  "refutador.pedido": "prompts/refutador.pedido.txt",
+  "ameaca.sistema": "prompts/ameaca.sistema.txt",
+  "ameaca.pedido": "prompts/ameaca.pedido.txt",
+  "ameaca.alerta": "prompts/ameaca.alerta.txt",
+  "reprodutor.sistema": "prompts/reprodutor.sistema.txt",
+  "reprodutor.pedido": "prompts/reprodutor.pedido.txt",
+  "reprodutor.ambiente": "prompts/reprodutor.ambiente.txt"
+ },
+ "ineditismo": {
+  "termo_nvd": "laravel",
+  "genericas": [
+   "amp",
+   "php",
+   "symfony",
+   "laravel",
+   "illuminate",
+   "league"
+  ]
+ }
+}

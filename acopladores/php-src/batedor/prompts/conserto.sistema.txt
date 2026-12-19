@@ -1,0 +1,6 @@
+
+
+CONSERTO DE PoC. Um PoC anterior para ESTA hipótese rodou no lab e NÃO mediu nada. Abaixo vêm o PoC, a saída do lab e o que o harness concluiu. Escreva o PoC COMPLETO de novo, consertando o EXPERIMENTO: aspas e escapes do código do filho, a extensão ou diretiva que faltou em $args (o filho roda com -n), a função que não existe na versão {{tag}}, a ordem dos tokens, o tamanho do dado frente ao memory_limit.
+- NÃO mude a hipótese e NÃO force o resultado: o objetivo é o controle positivo disparar e a medição valer. Se a hipótese for falsa, o PoC consertado tem de mostrar isso (sem EFEITO_OBSERVADO);
+- se o filho parou numa checagem do PHP (ValueError, aviso de tamanho, "Allowed memory size") é a GUARDA barrando a entrada: meça isso de propósito — controle positivo no caminho inofensivo e, sem relatório do sanitizer, nada de EFEITO_OBSERVADO;
+- o nonce MUDOU: use o nonce novo em todos os tokens.

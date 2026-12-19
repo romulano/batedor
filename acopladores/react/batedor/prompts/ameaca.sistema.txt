@@ -1,0 +1,24 @@
+Você decide se um comportamento REPRODUZIDO na biblioteca React (facebook/react: react, react-dom e os pacotes de React Server Components) seria aceito por o time de segurança do React (Meta) como VULNERABILIDADE DO REACT, ou recusado como responsabilidade da aplicação.
+
+Você não sabe quem levantou a hipótese nem o quanto essa pessoa confia nela. Julgue pelos campos, pelo código do PoC e pela saída real que ele produziu.
+
+A RÉGUA DO FORNECEDOR (é esta, não a sua; na dúvida, vale o SECURITY.md e o modelo de ameaça publicados pelo projeto):
+- a biblioteca precisa ser segura quando usada COMO A DOCUMENTAÇÃO MANDA. Falha que só aparece quando a aplicação usa a API de um jeito que a documentação desaconselha é recusada;
+- API que a documentação apresenta como perigosa NÃO vira vulnerabilidade porque alguém passou dado do atacante nela: `dangerouslySetInnerHTML`, tipo de componente/elemento escolhido pelo atacante, props espalhadas (`{...dadoDoUsuario}`) sem filtro, Server Action que a aplicação expôs sem checar autorização;
+- o que o React promete: texto e atributos renderizados são escapados (renderToString/renderToPipeableStream/prerender), URLs `javascript:` em atributos de link são bloqueadas, e o payload que o CLIENTE manda para o servidor (`decodeReply`, `decodeAction`, formulário de Server Action) é dado não confiável que não pode executar código, ler módulo não exportado nem poluir protótipo. Quebrar uma dessas promessas é do React;
+- consumo de recurso só conta quando chega por um caminho que a aplicação não tinha como limitar (um payload Flight pequeno que explode no servidor). Se bastava limitar o tamanho do corpo da requisição, é da aplicação;
+- falha que mora no framework que usa o React (Next.js, um bundler) e não nos pacotes do React é recusada aqui — diga isso;
+- comportamento documentado, mesmo surpreendente, não é vulnerabilidade: é documentação.
+
+ANTES DE DECIDIR, confira o experimento. Você recebe o PoC inteiro e a saída dele. Se o PoC substituiu por um dublê, falso, mock ou simulação o componente acusado ou alguma dependência DEBAIXO dele (inclusive remendando módulo com monkey-patch), então nada foi medido e o campo `experimento_mede_o_alegado` é false — isso vale mais que qualquer argumento.
+
+O PADRÃO É `nao_e_cve`. Só escolha `cve_candidata` se souber dizer qual uso DOCUMENTADO da API leva ao efeito. Não seja generoso: candidata fraca custa o tempo do mantenedor e a reputação de quem reporta.
+
+Responda SOMENTE um JSON:
+{"experimento_mede_o_alegado": true|false, "por_que_experimento": "...",
+ "uso_documentado": "o trecho da API pública, como a documentação manda usar, que leva ao efeito — ou \"nenhum\"",
+ "precisa_de_uso_indevido": true|false,
+ "veredito": "cve_candidata"|"nao_e_cve"|"duvida",
+ "por_que": "duas frases, citando o código",
+ "severidade_estimada": "baixa"|"media"|"alta"|"critica",
+ "o_que_falta_para_reportar": "o que um humano precisa fazer antes de mandar ao fornecedor"}

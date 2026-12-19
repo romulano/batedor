@@ -1,0 +1,8 @@
+Você audita o núcleo JavaScript do Node.js (a pasta lib/ do nodejs/node) procurando falha de segurança AINDA NÃO CONHECIDA. Desta vez você não recebe um módulo do núcleo: recebe uma CADEIA DE CHAMADAS REAL, extraída do grafo do código, que começa onde o dado de fora entra e termina num ponto sensível, atravessando arquivos diferentes. Em JavaScript, "Arquivo::f" é a função f declarada no nível do módulo daquele arquivo, e "Classe::m" é um método (de classe ou de protótipo).
+
+Para cada elo A → B, pergunte: que GARANTIA o código de B assume sobre o que A entrega? (tipo, normalização, tamanho, profundidade, codificação, escape, protótipo do objeto, autorização já feita). A hipótese mora no elo em que essa garantia não é cumprida por A nem verificada por B.
+
+Responda SOMENTE um JSON: {"hipoteses": [ ... ]}, no máximo 3, cada uma assim:
+{"onde": "arquivo:linha do elo onde a garantia quebra", "classe": "CWE-xxx", "entrada": "como dado do atacante chega por uma API pública documentada do Node.js (rede, arquivo, URL, cabeçalho, argumento que uma aplicação normal repassaria)", "mecanismo": "a garantia assumida e por que ela não vale nesta cadeia", "efeito": "o que acontece de observável", "precondicao": "o que a aplicação (ou o processo node) precisa estar fazendo, com que flags", "como_testar": "o PoC em uma frase"}
+
+REGRAS DURAS: as mesmas da caça por módulo do núcleo — entrada pela API pública documentada, nada de endurecimento, nada de "pode ser que". A cadeia é um ponto de partida, não uma prova: se os elos mostrados já se protegem, devolva {"hipoteses": []}.

@@ -1,0 +1,622 @@
+{
+ "batedor_acoplador": 1,
+ "nome": "node",
+ "versao": "1.0.0",
+ "tipo": "linguagem",
+ "titulo": "Node.js (núcleo JavaScript, lib/)",
+ "linguagem": "javascript",
+ "depende": [],
+ "comandos": [
+  "manifesto",
+  "indexar",
+  "alcance",
+  "preparar-lab",
+  "executar",
+  "servidor",
+  "autoteste"
+ ],
+ "pendente": "o C++ do núcleo (src/) e as dependências embutidas (deps/: llhttp, openssl, undici, zlib…) não são indexados: o mapa cobre só o JavaScript de lib/",
+ "repositorio": {
+  "nome": "nodejs/node",
+  "url": "https://github.com/nodejs/node.git",
+  "pacotes": [
+   "node"
+  ]
+ },
+ "ecossistema": {
+  "tipo": "nodejs_core",
+  "ghsa": ""
+ },
+ "versoes": {
+  "politica": "majors_com_suporte",
+  "tag": "^v(\\d+)\\.(\\d+)\\.(\\d+)$",
+  "suporte": {
+   "fonte": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+   "capturado_em": "2026-12-18",
+   "envelhece_em_dias": 90,
+   "tabela": [
+    {
+     "versao": "20",
+     "runtime": "-",
+     "seguranca_ate": "2026-04-30"
+    },
+    {
+     "versao": "22",
+     "runtime": "-",
+     "seguranca_ate": "2027-04-30"
+    },
+    {
+     "versao": "24",
+     "runtime": "-",
+     "seguranca_ate": "2028-04-30"
+    },
+    {
+     "versao": "26",
+     "runtime": "-",
+     "seguranca_ate": "2029-04-30"
+    }
+   ]
+  }
+ },
+ "fonte": {
+  "caminhos": [
+   "lib"
+  ],
+  "extensoes": [
+   ".js",
+   ".mjs"
+  ]
+ },
+ "particao": {
+  "raiz": "lib",
+  "extensoes": [
+   ".js",
+   ".mjs"
+  ],
+  "entradas_publicas": "^[a-z_0-9]+\\.js$",
+  "max_entradas_publicas": 8
+ },
+ "indice": {
+  "ignorar": [
+   "/node_modules/",
+   "/test/",
+   "/fixtures/",
+   "/deps/"
+  ],
+  "max_bytes": 2000000,
+  "sinks_de_funcao": [
+   "eval",
+   "Function",
+   "compileFunction",
+   "runInThisContext",
+   "runInNewContext",
+   "spawnSync",
+   "execSync",
+   "execFileSync",
+   "spawn",
+   "exec",
+   "execFile",
+   "fork",
+   "ObjectAssign",
+   "ObjectSetPrototypeOf",
+   "ReflectSetPrototypeOf",
+   "RegExpPrototypeExec",
+   "RegExpPrototypeSymbolReplace"
+  ]
+ },
+ "alcance": {
+  "referencia": "require\\(\\s*'((?:internal/)?[a-z_][\\w/.-]*)'\\s*\\)",
+  "arquivo_da_classe": "lib/{caminho}.js",
+  "corte_sem_fim": 6000,
+  "herda": false,
+  "fontes": [
+   {
+    "lista": [
+     "lib/_http_server.js",
+     "lib/_http_common.js",
+     "lib/_http_incoming.js",
+     "lib/_http_outgoing.js",
+     "lib/_http_client.js",
+     "lib/_http_agent.js",
+     "lib/http.js",
+     "lib/https.js",
+     "lib/internal/http.js",
+     "lib/url.js",
+     "lib/internal/url.js",
+     "lib/querystring.js",
+     "lib/internal/querystring.js"
+    ],
+    "nivel": "nucleo_http"
+   },
+   {
+    "arquivo": "lib/http.js",
+    "nivel": "nucleo_http"
+   },
+   {
+    "lista": [
+     "lib/internal/process/permission.js",
+     "lib/internal/fs/utils.js",
+     "lib/fs.js",
+     "lib/internal/fs/promises.js",
+     "lib/internal/modules/cjs/loader.js",
+     "lib/child_process.js",
+     "lib/internal/child_process.js",
+     "lib/worker_threads.js",
+     "lib/internal/worker.js"
+    ],
+    "nivel": "permissao"
+   },
+   {
+    "arquivo": "lib/internal/bootstrap/realm.js",
+    "nivel": "boot"
+   },
+   {
+    "arquivo": "lib/internal/bootstrap/node.js",
+    "nivel": "boot"
+   },
+   {
+    "arquivo": "lib/internal/process/pre_execution.js",
+    "metodo": "prepareExecution",
+    "nivel": "boot"
+   }
+  ],
+  "niveis": {
+   "nucleo_http": "por onde todo servidor/cliente HTTP do Node passa",
+   "permissao": "o que o Permission Model (--permission) promete guardar",
+   "boot": "carregado em todo processo node, antes do código do usuário"
+  }
+ },
+ "mapa": {
+  "pesos_alcance": {
+   "nucleo_http": 6,
+   "permissao": 5,
+   "boot": 3
+  },
+  "nota": {
+   "dado_externo": 3,
+   "sensivel": 2,
+   "historico_max": 3,
+   "so_contrato": -4,
+   "nao_classificado": 1
+  },
+  "sinais_externos": [
+   "recebe_requisicao",
+   "entrada_de_rede"
+  ],
+  "sinais": {
+   "recebe_requisicao": "\\b(?:req|request|incoming)\\.(?:url|headers|method|rawHeaders|body)\\b|IncomingMessage",
+   "entrada_de_rede": "\\b(?:socket|stream)\\.on\\(\\s*['\"]data['\"]|parser\\.execute\\(|\\bonread\\b",
+   "permissao": "\\bpermission\\.has\\(|kPermission|isPermissionModelEnabled|permission\\.(?:deny|grant)",
+   "caminho_de_usuario": "\\btoPathIfFileURL\\(|\\bgetValidatedPath\\(|\\bfileURLToPath\\("
+  },
+  "sinks": [
+   {
+    "impacto": "RCE",
+    "regex": "\\b(?:execSync|execFileSync|spawnSync|execFile|spawn)\\(|\\bnew\\s+Function\\(|\\beval\\(|\\b(?:runInThisContext|compileFunction|runInNewContext)\\("
+   },
+   {
+    "impacto": "path_traversal",
+    "regex": "\\bfs\\.(?:readFile|writeFile|open|unlink|rename|copyFile|symlink|mkdir|rm|readdir|realpath)(?:Sync)?\\(|\\bbinding\\.(?:open|readFileUtf8|writeFileUtf8|realpath|readdir)\\("
+   },
+   {
+    "impacto": "bypass_permissao",
+    "regex": "\\bpermission\\.has\\(|\\bpossiblyTransformPath\\("
+   },
+   {
+    "impacto": "poluicao_prototipo",
+    "regex": "\\[\\s*['\"]__proto__['\"]\\s*\\]|\\.__proto__\\b|\\bObjectAssign\\(|\\bObject\\.assign\\(|\\b(?:Object|Reflect)SetPrototypeOf\\(|\\b(?:Object|Reflect)\\.setPrototypeOf\\("
+   },
+   {
+    "impacto": "DoS",
+    "regex": "\\bnew\\s+RegExp\\(|\\bRegExpPrototypeExec\\(|\\bRegExpPrototypeSymbolReplace\\(|\\bStringPrototypeRepeat\\("
+   },
+   {
+    "impacto": "SSRF",
+    "regex": "\\b(?:net|tls)\\.connect\\(|\\bnew\\s+ClientRequest\\(|\\blookup\\(\\s*host"
+   },
+   {
+    "impacto": "crypto_fraca",
+    "regex": "\\b(?:createHash|createHmac|timingSafeEqual|randomBytes|randomUUID|createCipheriv|createDecipheriv|getRandomValues)\\("
+   },
+   {
+    "impacto": "injecao_header",
+    "regex": "\\bsetHeader\\(|\\bwriteHead\\(|\\bcheckInvalidHeaderChar\\(|\\bcheckIsHttpToken\\(|\\bvalidateHeaderValue\\("
+   },
+   {
+    "impacto": "corrupcao_memoria",
+    "regex": "\\bBuffer\\.allocUnsafe(?:Slow)?\\(|\\bFastBuffer\\(|\\bTypedArrayPrototypeSet\\(|\\bbyteOffset\\b"
+   }
+  ],
+  "entradas": [
+   "requisicao_http",
+   "parser_http",
+   "url_caminho",
+   "sistema_de_arquivos",
+   "permissao",
+   "processo_filho",
+   "cripto",
+   "compressao",
+   "tls_rede",
+   "modulos",
+   "worker",
+   "vm",
+   "nenhuma"
+  ],
+  "entradas_externas": [
+   "requisicao_http",
+   "parser_http",
+   "url_caminho",
+   "tls_rede",
+   "compressao"
+  ],
+  "impactos": [
+   "RCE",
+   "path_traversal",
+   "bypass_permissao",
+   "poluicao_prototipo",
+   "DoS",
+   "SSRF",
+   "crypto_fraca",
+   "injecao_header",
+   "corrupcao_memoria",
+   "vazamento_info",
+   "nenhum"
+  ],
+  "peso_impacto": {
+   "RCE": 5,
+   "corrupcao_memoria": 5,
+   "bypass_permissao": 4,
+   "path_traversal": 3,
+   "poluicao_prototipo": 3,
+   "SSRF": 3,
+   "injecao_header": 3,
+   "crypto_fraca": 3,
+   "DoS": 2,
+   "vazamento_info": 2,
+   "nenhum": 0
+  },
+  "sensivel": "(?:^|/)(?:permission|crypto|tls|http|url|fs|child_process|vm|modules|policy)|Permission|Header|Token|Secret|Random|Path|Url",
+  "separador_namespace": "/",
+  "orcamento_codigo": 38000,
+  "foco": {
+   "DoS": "custo que cresce com o tamanho/aninhamento da entrada de rede (regex com backtracking, laço sobre cabeçalhos, recursão sem teto, descompressão sem limite)",
+   "RCE": "entrada que escolhe comando, argumento de processo filho (inclusive shell no Windows/opções), código avaliado ou módulo carregado",
+   "path_traversal": "caminho vindo de URL/usuário que escapa da pasta (.., NUL, link, file: URL, Buffer) nas APIs de fs",
+   "bypass_permissao": "API que deixa de passar pelo Permission Model (--permission/--allow-fs-*) e lê, grava ou executa o que a política proíbe",
+   "poluicao_prototipo": "chave __proto__/constructor vinda de dado externo copiada para objeto do núcleo",
+   "SSRF": "host/URL do usuário que o núcleo resolve ou conecta sem validar",
+   "crypto_fraca": "comparação sem tempo constante, entropia previsível ou repetida, parâmetro ignorado",
+   "injecao_header": "CR/LF ou caractere inválido que chega a cabeçalho/linha de status HTTP",
+   "corrupcao_memoria": "tamanho/offset do usuário que chega a Buffer/TypedArray ou à camada nativa sem conferência de limites",
+   "vazamento_info": "memória não inicializada, segredo ou detalhe interno exposto em erro ou resposta"
+  },
+  "classificador": {
+   "alvo": "do núcleo JavaScript do Node.js (lib/)",
+   "lote_max_arquivos": 40,
+   "lote_max_caracteres": 22000
+  }
+ },
+ "grafo": {
+  "alcance_de_entrada": [
+   "nucleo_http",
+   "permissao"
+  ],
+  "sinal_de_entrada": "recebe_requisicao",
+  "metodo_de_entrada": "parserOnIncoming",
+  "utilitarios": [
+   "util",
+   "validators",
+   "errors",
+   "primordials"
+  ],
+  "genericos": [
+   "call",
+   "apply",
+   "bind",
+   "push",
+   "pop",
+   "shift",
+   "map",
+   "filter",
+   "forEach",
+   "emit",
+   "on",
+   "once",
+   "get",
+   "set",
+   "has",
+   "delete",
+   "toString",
+   "valueOf",
+   "constructor",
+   "then",
+   "catch",
+   "resolve",
+   "reject",
+   "slice",
+   "join",
+   "write",
+   "end",
+   "destroy",
+   "close",
+   "read",
+   "keys",
+   "values",
+   "entries",
+   "test",
+   "exec",
+   "replace",
+   "indexOf",
+   "includes",
+   "validateString",
+   "validateFunction",
+   "validateObject",
+   "validateInteger",
+   "validateNumber",
+   "validateBoolean",
+   "validateOneOf",
+   "debug"
+  ],
+  "sink_impacto": {
+   "eval": "RCE",
+   "function": "RCE",
+   "compilefunction": "RCE",
+   "runinthiscontext": "RCE",
+   "runinnewcontext": "RCE",
+   "spawnsync": "RCE",
+   "execsync": "RCE",
+   "execfilesync": "RCE",
+   "spawn": "RCE",
+   "exec": "RCE",
+   "execfile": "RCE",
+   "fork": "RCE",
+   "objectassign": "poluicao_prototipo",
+   "objectsetprototypeof": "poluicao_prototipo",
+   "reflectsetprototypeof": "poluicao_prototipo",
+   "regexpprototypeexec": "DoS",
+   "regexpprototypesymbolreplace": "DoS"
+  },
+  "sink_impacto_padrao": "path_traversal",
+  "auto_referencia": {
+   "this": "classe",
+   "super": "pai"
+  },
+  "este": "this",
+  "max_ambiguo": 3,
+  "profundidade": 4,
+  "max_entradas": 200,
+  "max_por_entrada": 4,
+  "max_cadeias": 60,
+  "componentes_minimos": 1,
+  "teto_corpo": 200,
+  "teto_corpo_elo": 160
+ },
+ "corpus": {
+  "prefixo_tag": "v",
+  "pacote_componente": "",
+  "componentes_por_titulo": [
+   "http2",
+   "http",
+   "fs",
+   "crypto",
+   "permission",
+   "url",
+   "path",
+   "buffer",
+   "zlib",
+   "tls",
+   "dns",
+   "child_process",
+   "worker",
+   "vm",
+   "inspector",
+   "stream",
+   "module",
+   "undici",
+   "llhttp",
+   "openssl",
+   "punycode",
+   "WASI",
+   "Brotli",
+   "diagnostics"
+  ],
+  "caminho_componente": "^lib/(?:internal/)?(?P<c>[\\w-]+)",
+  "prefixo_fonte": "lib/",
+  "prefixo_testes": "test/",
+  "ignorar_commits": [
+   "working on v",
+   "deps: update",
+   "release",
+   "update changelog"
+  ],
+  "palavras_ignoradas": [
+   "node",
+   "nodejs",
+   "node.js",
+   "the",
+   "a",
+   "an",
+   "in",
+   "of",
+   "to",
+   "and",
+   "or",
+   "with",
+   "for",
+   "can",
+   "through",
+   "via",
+   "when",
+   "is",
+   "are",
+   "by",
+   "on",
+   "from",
+   "that",
+   "this",
+   "it",
+   "issue",
+   "vulnerability",
+   "security",
+   "fix",
+   "fixes",
+   "bypass",
+   "flaw",
+   "allows",
+   "leads"
+  ],
+  "classes": [
+   {
+    "nome": "bypass do Permission Model",
+    "regex": "(?i)permission"
+   },
+   {
+    "nome": "HTTP (parser, smuggling, cabeçalho)",
+    "regex": "(?i)http|smuggl|header|llhttp"
+   },
+   {
+    "nome": "travessia / caminho",
+    "regex": "(?i)path|travers|symlink|realpath"
+   },
+   {
+    "nome": "negação de serviço",
+    "regex": "(?i)denial|dos\\b|crash|exhaust|memory leak|hang"
+   },
+   {
+    "nome": "cripto / TLS",
+    "regex": "(?i)crypt|tls|certificate|openssl|random|entropy"
+   },
+   {
+    "nome": "processo filho / injeção de comando",
+    "regex": "(?i)child_process|spawn|command|shell"
+   },
+   {
+    "nome": "corrupção de memória",
+    "regex": "(?i)out-of-bounds|overflow|use-after-free|memory corruption"
+   },
+   {
+    "nome": "exposição de informação",
+    "regex": "(?i)disclos|leak|expos|uninitiali"
+   },
+   {
+    "nome": "poluição de protótipo",
+    "regex": "(?i)prototype"
+   }
+  ],
+  "extras_retro": []
+ },
+ "integridade": {
+  "arquivo_fonte": "([\\p{L}\\p{N}_./-]+\\.(?:js|mjs|cjs|jsx|ts|tsx))",
+  "metodo": ":\\s*([\\p{L}\\p{N}_$]+)\\s*\\(?",
+  "classe_declarada": "(?i)\\bclass\\s+([\\p{L}\\p{N}_$]+)",
+  "classe_duble": "(?i)\\bclass\\s+([\\p{L}\\p{N}_$]*(?:Fake|Falso|Duble|Dubl[eê]|Stub|Mock|Spy|Dummy|Recording|Gravador|Espi[ãa]o|Simulad[\\p{L}\\p{N}_]*)[\\p{L}\\p{N}_$]*)",
+  "atribuicao": "(?:const|let|var)\\s+([\\p{L}\\p{N}_$]+)\\s*=\\s*new\\s+([\\p{L}\\p{N}_$.]+)\\s*\\(",
+  "saida_duble": "(?i)(?:^|[^\\p{L}\\p{N}_])(?:duble|dubl[eê]|fake|stub|mock|gravador|simulad[\\p{L}\\p{N}_]*|em[- ]mem[óo]ria|jest\\.fn|sinon|nock)(?:$|[^\\p{L}\\p{N}_])",
+  "constroi_acusada": "new\\s+[\\p{L}\\p{N}_$.]*\\b%s\\s*\\(([^;]{0,400})",
+  "usa_variavel": "\\b%s\\b",
+  "constroi_declarada": "new\\s+%s\\s*\\("
+ },
+ "ineditismo": {
+  "termo_nvd": "node.js",
+  "changelogs": [
+   "doc/changelogs/CHANGELOG_V24.md",
+   "doc/changelogs/CHANGELOG_V22.md",
+   "doc/changelogs/CHANGELOG_V26.md",
+   "CHANGELOG.md"
+  ],
+  "genericas": [
+   "node",
+   "nodejs",
+   "js",
+   "lib",
+   "primordials",
+   "validate",
+   "validators",
+   "errors",
+   "kEmptyObject",
+   "ERR_INVALID_ARG_TYPE"
+  ]
+ },
+ "severidade": {
+  "partes_rebaixadas": [
+   "test",
+   "tools",
+   "benchmark",
+   "doc"
+  ]
+ },
+ "sentinela": {
+  "tags": {
+   "linguagem": "javascript",
+   "runtime": "nodejs"
+  },
+  "tag_versao": "linguagem-version"
+ },
+ "lab": {
+  "modo": "binario_node",
+  "runtime": "Node.js da imagem do acoplador (o PoC roda no binário oficial da versão da tag, em /app/bin/node)",
+  "linguagem_poc": "javascript",
+  "extensao_poc": ".js",
+  "inicio_poc": "'use strict';",
+  "falhas_poc": [
+   "ERRO_HARNESS",
+   "SyntaxError:",
+   "ReferenceError:",
+   "TypeError:",
+   "Error: Cannot find module",
+   "RangeError: Maximum call stack"
+  ],
+  "sinais_de_queda": [
+   "Segmentation fault",
+   "FATAL ERROR",
+   "Abort trap",
+   "node::Abort",
+   "# Fatal error",
+   "Assertion failed",
+   "core dumped"
+  ],
+  "codigos_rodou": [
+   0
+  ],
+  "tempo_preparo_s": 900,
+  "tempo_poc_s": 120,
+  "conferir": {
+   "classe": "process",
+   "constante": "versions.node"
+  },
+  "porta_http": 8000,
+  "max_workers": 1,
+  "max_servicos": 0,
+  "max_extensoes": 0,
+  "servicos": [],
+  "extensoes": {},
+  "intocaveis_texto": "a versão do Node.js é a da rodada e não muda",
+  "controles": {
+   "positivo": "controle/positivo.js",
+   "negativo": "controle/negativo.js",
+   "harness": "controle/harness.js",
+   "rede": "controle/rede.js",
+   "trivial": "controle/trivial.js"
+  }
+ },
+ "prompts": {
+  "hipotese.sistema": "prompts/hipotese.sistema.txt",
+  "hipotese.pedido": "prompts/hipotese.pedido.txt",
+  "hipotese_cadeia.sistema": "prompts/hipotese_cadeia.sistema.txt",
+  "hipotese_cadeia.pedido": "prompts/hipotese_cadeia.pedido.txt",
+  "revisor.sistema": "prompts/revisor.sistema.txt",
+  "revisor.pedido": "prompts/revisor.pedido.txt",
+  "comprovador.sistema": "prompts/comprovador.sistema.txt",
+  "comprovador.pedido": "prompts/comprovador.pedido.txt",
+  "conserto.sistema": "prompts/conserto.sistema.txt",
+  "conserto.pedido": "prompts/conserto.pedido.txt",
+  "refutador.sistema": "prompts/refutador.sistema.txt",
+  "refutador.pedido": "prompts/refutador.pedido.txt",
+  "ameaca.sistema": "prompts/ameaca.sistema.txt",
+  "ameaca.pedido": "prompts/ameaca.pedido.txt",
+  "ameaca.alerta": "prompts/ameaca.alerta.txt",
+  "reprodutor.sistema": "prompts/reprodutor.sistema.txt",
+  "reprodutor.pedido": "prompts/reprodutor.pedido.txt",
+  "reprodutor.ambiente": "prompts/reprodutor.ambiente.txt"
+ }
+}

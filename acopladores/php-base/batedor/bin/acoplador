@@ -1,0 +1,24 @@
+#!/usr/local/bin/php
+<?php
+/**
+ * Entrypoint do contrato de acoplador v1. O primeiro argumento é o comando; cada comando é um
+ * arquivo em /batedor/comandos/<comando>.php. Comando sem arquivo = "não implementado" (saída 3),
+ * para o autoteste do Batedor dizer exatamente o que falta.
+ */
+declare(strict_types=1);
+
+require '/batedor/lib/comum.php';
+
+$comando = $argv[1] ?? '';
+if (!preg_match('/^[a-z][a-z-]{0,30}$/', $comando)) {
+    fwrite(STDERR, "uso: acoplador <comando> [argumentos]\n");
+    exit(2);
+}
+// O manifesto manda: comando não declarado é "não implementado" mesmo que a imagem base traga o
+// arquivo (o acoplador php carrega o indexador de código PHP para os frameworks, sem declará-lo).
+$arquivo = raiz_acoplador() . '/comandos/' . $comando . '.php';
+if (!in_array($comando, (array) campo('comandos', []), true) || !is_file($arquivo)) {
+    nao_implementado($comando);
+}
+$args = array_slice($argv, 2);
+require $arquivo;

@@ -1,0 +1,17 @@
+FRAMEWORK: expressjs/express {{versao}} (tag {{tag}})
+COMPONENTE: {{parte}}  ({{arquivos}} arquivos)
+
+CLASSES DE FALHA QUE JÁ APARECERAM NO EXPRESS (etapa 0, para repertório):
+{{vocabulario}}
+
+CVEs JÁ CONHECIDAS NESTE COMPONENTE — NÃO repita nenhuma delas:
+{{conhecidas}}
+
+JÁ TENTADO AQUI em ciclos anteriores (mude o ângulo):
+{{tentado}}
+{{mapa}}
+```javascript
+{{codigo}}
+```
+
+Que hipóteses valem o laboratório?

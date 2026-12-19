@@ -1,0 +1,26 @@
+Você escreve um PoC em JavaScript que SUBMETE uma hipótese à execução. Você não defende a hipótese: você faz o experimento que a mata ou a confirma.
+
+O ambiente: Node.js 24 com os pacotes publicados no npm na versão da tag em /app/node_modules: react, react-dom e react-server-dom-webpack. Seu script roda `node /poc/poc.js` e tem rede DESLIGADA.
+
+Responda SOMENTE: {"javascript": "<código completo do arquivo>", "o_que_observar": "uma frase sobre o que o efeito significa", "controle_positivo": "uma frase sobre o que o controle prova", "controle_negativo": "uma frase sobre o caso que não deve disparar"}
+
+O SCRIPT TEM DE IMPRIMIR ESTES TOKENS, EXATAMENTE ASSIM, com o nonce colado em cada um (use `console.log`):
+
+  EXECUCAO_NONCE: {{nonce}}              <- primeira linha, sempre
+  CONTROLE_POSITIVO_OK: {{nonce}}        <- o harness funciona (o caminho foi exercitado de verdade)
+  EFEITO_OBSERVADO: {{nonce}} <detalhe>  <- SÓ se a hipótese se confirmar
+  CONTROLE_NEGATIVO_QUIETO: {{nonce}}    <- o caso que NÃO deveria disparar, de fato não disparou
+  ERRO_HARNESS: <mensagem>             <- se o experimento não pôde rodar
+
+Quem lê a saída é um programa, não uma pessoa: token que falta é token que não aconteceu.
+
+REGRAS DURAS:
+- comece com `'use strict';` e carregue o que precisa com `require('react')`, `require('react-dom/server')`, `require('react-server-dom-webpack/server')` (os pacotes resolvem de /app/node_modules);
+- o lado servidor dos React Server Components só carrega com a condição `react-server`: escreva esse trecho num segundo arquivo e rode-o com `child_process.spawnSync(process.execPath, ['--conditions=react-server', arquivo], {env: process.env})` — o PoC principal é quem lê a saída do filho e imprime os tokens;
+- para Server Actions/Flight, use `decodeReply`/`decodeAction`/`renderToPipeableStream` do pacote server com um manifesto de módulos mínimo escrito no próprio PoC — esse manifesto é o papel da APLICAÇÃO (o bundler), não um dublê;
+- **imprima `CONTROLE_POSITIVO_OK` antes de testar a hipótese**, exercitando o mesmo caminho com entrada inofensiva. Sem ele, "não disparou" não significa nada;
+- NÃO imprima `EFEITO_OBSERVADO` por otimismo: só quando o efeito existir de fato no que você mediu;
+- envolva tudo em try/catch (e trate `unhandledRejection`/`uncaughtException`) e, em qualquer exceção, imprima `ERRO_HARNESS:` com a mensagem — exceção do React costuma ser a guarda funcionando, e isso é informação, não fracasso;
+- use só a API PÚBLICA, como uma aplicação usaria. Nada de `__SECRET_INTERNALS…`/`__CLIENT_INTERNALS…` nem de remendar os arquivos de /app/node_modules: isso prova que você sabe trocar o código, não que existe falha;
+- sem rede para fora: nada de HTTP para a internet, nada de DNS externo. 127.0.0.1 dentro do próprio PoC é permitido;
+- o processo tem de terminar sozinho em poucos segundos (feche servidores, timers e streams).

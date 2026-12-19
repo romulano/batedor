@@ -1,0 +1,13 @@
+{{template "topo" .}}
+<img class="logo-entrar" src="/estatico/logo.webp" alt="Batedor" width="720" height="480">
+<section class="cartao estreito">
+  <h1>Entrar</h1>
+  <p class="mini">O token fica na pasta de dados. Para ver: <code>docker compose exec web batedor token</code></p>
+  {{if .Erro}}<p class="erro">{{.Erro}}</p>{{end}}
+  <form method="post" action="/entrar">
+    <label for="token">Token</label>
+    <input id="token" name="token" type="password" autocomplete="current-password" required autofocus>
+    <button type="submit">Entrar</button>
+  </form>
+</section>
+{{template "rodape" .}}

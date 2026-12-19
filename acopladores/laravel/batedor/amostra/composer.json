@@ -1,0 +1,7 @@
+{
+    "name": "batedor/amostra-laravel",
+    "description": "Amostra do autoteste do acoplador laravel (mini framework, sem dependências)",
+    "type": "library",
+    "autoload": {"psr-4": {"Illuminate\\": "src/Illuminate/"}},
+    "config": {"allow-plugins": false}
+}

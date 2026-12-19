@@ -1,0 +1,11 @@
+HIPÓTESE (campos objetivos, sem autor):
+{{hipotese}}
+
+NONCE DESTA EXECUÇÃO: {{nonce}}
+
+O CÓDIGO C SOB TESTE:
+```c
+{{codigo}}
+```
+
+Escreva o PoC.

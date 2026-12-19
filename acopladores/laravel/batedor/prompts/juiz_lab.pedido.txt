@@ -1,0 +1,15 @@
+HIPÓTESE (campos objetivos, sem autor):
+{{hipotese}}
+
+O PEDIDO, já validado pelo código (o que estava fora do catálogo ou mexia em PHP/Laravel já saiu):
+{{pedido}}
+
+JUSTIFICATIVA DE QUEM PEDIU:
+{{por_que}}
+
+O PoC QUE VAI RODAR NESSE LAB:
+```php
+{{poc}}
+```
+{{servidor}}
+Julgue.

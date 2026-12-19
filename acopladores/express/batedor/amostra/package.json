@@ -1,0 +1,6 @@
+{
+  "name": "amostra-express-batedor",
+  "private": true,
+  "description": "amostra mínima no formato do lib/ do Express, para o autoteste do acoplador express",
+  "engines": { "node": ">= 18" }
+}

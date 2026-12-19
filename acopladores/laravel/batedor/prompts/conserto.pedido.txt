@@ -1,0 +1,23 @@
+HIPÓTESE (campos objetivos, sem autor):
+{{hipotese}}
+
+NONCE NOVO: {{nonce}}
+
+O QUE O HARNESS CONCLUIU DA TENTATIVA {{n}}: {{motivo}}
+{{lab}}
+PoC DA TENTATIVA {{n}}:
+```php
+{{poc}}
+```
+
+SAÍDA DO LAB (o fim, se for longa):
+```
+{{saida}}
+```
+
+O CÓDIGO SOB TESTE:
+```php
+{{codigo}}
+```
+
+Escreva o PoC consertado.

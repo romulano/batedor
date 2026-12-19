@@ -1,0 +1,66 @@
+{
+ "esqueleto_arquivos": 6,
+ "indice_arquivos": 6,
+ "ausentes_do_indice": [],
+ "simbolos_presentes": [
+  "app::handle",
+  "app::set",
+  "req::header",
+  "res::sendFile",
+  "res::redirect",
+  "View::constructor",
+  "View::lookup",
+  "lib/express::createApplication",
+  "lib/utils::compileTrust"
+ ],
+ "chamadas_presentes": [
+  {"de_fqn": "app::init", "nome_chamado": "defaultConfiguration", "sobre": "variavel", "propriedade": "this"},
+  {"de_fqn": "app::handle", "nome_chamado": "handle", "sobre": "propriedade", "propriedade": "router"},
+  {"de_fqn": "app::render", "nome_chamado": "lib/application::tryRender", "sobre": "estatico"},
+  {"de_fqn": "res::sendFile", "nome_chamado": "send", "sobre": "global"},
+  {"de_fqn": "res::redirect", "nome_chamado": "escapeHtml", "sobre": "global"},
+  {"de_fqn": "req::clientIp", "nome_chamado": "proxyaddr", "sobre": "global"},
+  {"de_fqn": "View::constructor", "nome_chamado": "lookup", "sobre": "variavel", "propriedade": "this"},
+  {"de_fqn": "app::set", "nome_chamado": "compileTrust", "sobre": "variavel", "propriedade": "{importado}"}
+ ],
+ "alcance": {
+  "lib/express.js": "nucleo_http",
+  "lib/application.js": "nucleo_http",
+  "lib/request.js": "nucleo_http",
+  "lib/response.js": "nucleo_http",
+  "lib/view.js": "apoio",
+  "lib/utils.js": "apoio"
+ },
+ "sinais": {
+  "lib/request.js": ["proxy_confiavel", "recebe_requisicao"],
+  "lib/response.js": ["arquivo_estatico"],
+  "lib/application.js": ["proxy_confiavel", "template"],
+  "lib/express.js": []
+ },
+ "sinks": {
+  "lib/response.js": ["XSS", "injecao_header", "open_redirect", "path_traversal"],
+  "lib/view.js": ["RCE", "path_traversal"],
+  "lib/utils.js": ["DoS", "poluicao_prototipo", "spoofing"],
+  "lib/request.js": ["DoS", "spoofing"]
+ },
+ "metodos_publicos": {
+  "lib/application.js": [
+   "init()",
+   "defaultConfiguration()",
+   "handle(req, res, callback)",
+   "set(setting, val)",
+   "render(name, options, callback)",
+   "logerror(err)",
+   "tryRender(view, options, callback)"
+  ],
+  "lib/response.js": [
+   "status(code)",
+   "sendFile(filePath, options, callback)",
+   "location(url)",
+   "redirect(url)",
+   "attachment(filename)",
+   "header(field, val)",
+   "sendfile(res, file, options, callback)"
+  ]
+ }
+}

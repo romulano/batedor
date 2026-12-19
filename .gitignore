@@ -1,0 +1,12 @@
+.env
+/dados-dev/
+PLANO.md
+
+# Resultado dos itens rodados (achados, PoCs e saídas de rodadas reais): não sobem para o
+# repositório público — podem ser falhas ainda não reportadas aos fornecedores.
+/testdata/etapa8/
+/testdata/dourado/
+/docs/referencia/
+
+# Estado local do Claude Code
+/.claude/

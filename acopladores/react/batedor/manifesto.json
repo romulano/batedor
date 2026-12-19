@@ -1,0 +1,536 @@
+{
+ "batedor_acoplador": 1,
+ "nome": "react",
+ "versao": "1.0.0",
+ "tipo": "framework",
+ "titulo": "React (facebook/react: react, react-dom, React Server Components)",
+ "linguagem": "javascript",
+ "depende": [
+  "node"
+ ],
+ "comandos": [
+  "manifesto",
+  "indexar",
+  "alcance",
+  "preparar-lab",
+  "executar",
+  "servidor",
+  "autoteste"
+ ],
+ "pendente": "o lab instala só react, react-dom e react-server-dom-webpack (turbopack/parcel e react-server não entram no lab); devtools, react-native-renderer e utilitários de teste ficam fora de fonte.caminhos",
+ "repositorio": {
+  "nome": "facebook/react",
+  "url": "https://github.com/facebook/react.git",
+  "pacotes": [
+   "react",
+   "react-dom",
+   "react-server-dom-webpack",
+   "react-server-dom-turbopack",
+   "react-server-dom-parcel",
+   "react-server"
+  ]
+ },
+ "ecossistema": {
+  "tipo": "npm",
+  "ghsa": "NPM"
+ },
+ "versoes": {
+  "politica": "ultima_estavel",
+  "tag": "^v(\\d+)\\.(\\d+)\\.(\\d+)$"
+ },
+ "fonte": {
+  "caminhos": [
+   "packages/react",
+   "packages/react-dom",
+   "packages/react-dom-bindings",
+   "packages/react-server",
+   "packages/react-client",
+   "packages/react-server-dom-webpack",
+   "packages/react-server-dom-turbopack",
+   "packages/react-server-dom-parcel",
+   "packages/react-server-dom-esm",
+   "packages/react-server-dom-unbundled",
+   "packages/react-reconciler",
+   "packages/react-markup",
+   "packages/react-is",
+   "packages/shared",
+   "packages/scheduler"
+  ],
+  "extensoes": [
+   ".js"
+  ]
+ },
+ "particao": {
+  "raiz": "packages",
+  "extensoes": [
+   ".js"
+  ],
+  "entradas_publicas": "^(?:src/)?(?:server/|client/)?React\\w*(?:Server|Client)\\w*\\.js$",
+  "max_entradas_publicas": 6
+ },
+ "indice": {
+  "ignorar": [
+   "/__tests__/",
+   "/__mocks__/",
+   "/node_modules/",
+   "/fixtures/"
+  ],
+  "max_bytes": 2000000,
+  "sinks_de_funcao": [
+   "eval",
+   "Function",
+   "requireModule",
+   "__webpack_require__",
+   "resolveServerReference",
+   "loadServerReference",
+   "escapeTextForBrowser",
+   "sanitizeURL",
+   "parseModelString",
+   "reviveModel",
+   "getOutlinedModel"
+  ]
+ },
+ "alcance": {
+  "referencia": "from '((?:react[\\w-]*|shared|scheduler)/[\\w/.-]+)'",
+  "arquivo_da_classe": "packages/{caminho}.js",
+  "corte_sem_fim": 6000,
+  "herda": false,
+  "fontes": [
+   {
+    "lista": [
+     "packages/react-server/src/ReactFlightReplyServer.js",
+     "packages/react-server/src/ReactFlightActionServer.js",
+     "packages/react-server/src/ReactFlightServer.js",
+     "packages/react-server/src/ReactFlightServerTemporaryReferences.js",
+     "packages/react-server/src/ReactFlightReplyBackingFormData.js",
+     "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerNode.js",
+     "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerEdge.js",
+     "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerBrowser.js",
+     "packages/react-server-dom-turbopack/src/server/ReactFlightDOMServerNode.js",
+     "packages/react-server-dom-turbopack/src/server/ReactFlightDOMServerEdge.js",
+     "packages/react-server-dom-turbopack/src/server/ReactFlightDOMServerBrowser.js",
+     "packages/react-server-dom-parcel/src/server/ReactFlightDOMServerNode.js",
+     "packages/react-server-dom-parcel/src/server/ReactFlightDOMServerEdge.js",
+     "packages/react-server-dom-parcel/src/server/ReactFlightDOMServerBrowser.js",
+     "packages/react-server-dom-webpack/src/server/ReactFlightServerConfigWebpackBundler.js",
+     "packages/react-server-dom-turbopack/src/server/ReactFlightServerConfigTurbopackBundler.js",
+     "packages/react-server-dom-parcel/src/server/ReactFlightServerConfigParcelBundler.js"
+    ],
+    "nivel": "rsc_servidor"
+   },
+   {
+    "lista": [
+     "packages/react-dom/src/server/ReactDOMFizzServerNode.js",
+     "packages/react-dom/src/server/ReactDOMFizzServerEdge.js",
+     "packages/react-dom/src/server/ReactDOMFizzServerBrowser.js",
+     "packages/react-dom/src/server/ReactDOMFizzStaticNode.js",
+     "packages/react-dom/src/server/ReactDOMLegacyServerImpl.js",
+     "packages/react-server/src/ReactFizzServer.js",
+     "packages/react-server/src/ReactFizzHooks.js",
+     "packages/react-dom-bindings/src/server/ReactFizzConfigDOM.js",
+     "packages/react-dom-bindings/src/server/escapeTextForBrowser.js",
+     "packages/react-dom-bindings/src/shared/sanitizeURL.js",
+     "packages/react-dom-bindings/src/shared/isAttributeNameSafe.js"
+    ],
+    "nivel": "ssr"
+   },
+   {
+    "arquivo": "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerNode.js",
+    "nivel": "apoio"
+   },
+   {
+    "arquivo": "packages/react-dom/src/server/ReactDOMFizzServerNode.js",
+    "nivel": "apoio"
+   }
+  ],
+  "niveis": {
+   "rsc_servidor": "o servidor dos React Server Components: decodifica o payload que o cliente manda (Server Actions)",
+   "ssr": "renderização no servidor (react-dom/server): escape de texto e atributos",
+   "apoio": "importado pelas entradas do servidor"
+  }
+ },
+ "mapa": {
+  "pesos_alcance": {
+   "rsc_servidor": 6,
+   "ssr": 5,
+   "apoio": 3
+  },
+  "nota": {
+   "dado_externo": 3,
+   "sensivel": 2,
+   "historico_max": 3,
+   "so_contrato": -4,
+   "nao_classificado": 1
+  },
+  "sinais_externos": [
+   "recebe_payload_cliente"
+  ],
+  "sinais": {
+   "recebe_payload_cliente": "\\bdecodeReply\\w*\\(|\\bdecodeAction\\(|\\bdecodeFormState\\(|\\bbusboy\\b|\\bFormData\\b",
+   "renderiza_html": "\\brenderTo(?:String|PipeableStream|ReadableStream|StaticMarkup)\\(|\\bprerender\\w*\\(|\\bpush(?:Start|Text)Instance\\(",
+   "referencia_servidor": "\\bserverReference\\b|\\bServerManifest\\b|\\bresolveServerReference\\(|\\$ACTION_",
+   "hidratacao": "\\bhydrateRoot\\(|\\bhydrate\\w*Instance\\("
+  },
+  "sinks": [
+   {
+    "impacto": "RCE",
+    "regex": "\\brequireModule\\(|__webpack_require__|\\bnew\\s+Function\\(|\\beval\\(|\\bloadServerReference\\("
+   },
+   {
+    "impacto": "desserializacao",
+    "regex": "\\bparseModelString\\(|\\breviveModel\\(|\\bgetOutlinedModel\\(|\\bJSON\\.parse\\("
+   },
+   {
+    "impacto": "poluicao_prototipo",
+    "regex": "__proto__|\\bhasOwnProperty\\.call\\(|\\bObject\\.assign\\("
+   },
+   {
+    "impacto": "XSS",
+    "regex": "dangerouslySetInnerHTML|\\bescapeTextForBrowser\\(|\\bsanitizeURL\\(|\\binnerHTML\\b|\\bstringToChunk\\("
+   },
+   {
+    "impacto": "DoS",
+    "regex": "\\bnew\\s+RegExp\\(|\\.repeat\\(|\\bnew\\s+(?:ArrayBuffer|Uint8Array)\\("
+   },
+   {
+    "impacto": "referencia_indevida",
+    "regex": "\\bresolveServerReference\\(|\\$ACTION_ID_|\\bresolveClientReference\\("
+   },
+   {
+    "impacto": "vazamento_info",
+    "regex": "\\.stack\\b|\\bdigest\\b|\\bemitDebugChunk\\("
+   }
+  ],
+  "entradas": [
+   "payload_server_action",
+   "payload_flight",
+   "props_ssr",
+   "url_atributo",
+   "hidratacao",
+   "nenhuma"
+  ],
+  "entradas_externas": [
+   "payload_server_action",
+   "payload_flight",
+   "props_ssr",
+   "url_atributo"
+  ],
+  "impactos": [
+   "RCE",
+   "desserializacao",
+   "poluicao_prototipo",
+   "XSS",
+   "DoS",
+   "referencia_indevida",
+   "vazamento_info",
+   "nenhum"
+  ],
+  "peso_impacto": {
+   "RCE": 5,
+   "desserializacao": 4,
+   "referencia_indevida": 4,
+   "poluicao_prototipo": 3,
+   "XSS": 3,
+   "DoS": 2,
+   "vazamento_info": 2,
+   "nenhum": 0
+  },
+  "sensivel": "Flight|Reply|Action|Fizz|escape|sanitize|Reference|Hydrat",
+  "separador_namespace": "/",
+  "orcamento_codigo": 38000,
+  "foco": {
+   "RCE": "payload do cliente que chega a requireModule/loadServerReference com módulo ou export que o manifesto não autoriza",
+   "desserializacao": "referência $ do Flight ($F, $@, $Q, $K, $B…) do payload do cliente que vira objeto, promessa ou função que o servidor não esperava",
+   "referencia_indevida": "Server Action não exportada, id forjado ou export de módulo alcançado pelo payload do cliente",
+   "poluicao_prototipo": "chave __proto__/constructor/then do payload que chega a objeto do servidor",
+   "XSS": "texto ou atributo renderizado no servidor que escapa do escape (atributo, URL javascript:, <script> de bootstrap, chunk de estilo)",
+   "DoS": "payload Flight pequeno que custa caro no servidor (referência cíclica, recursão, arquivo grande, promessa que nunca resolve)",
+   "vazamento_info": "segredo do servidor (stack, mensagem de erro, valor de closure de Server Action) que vai para o cliente em produção"
+  },
+  "classificador": {
+   "alvo": "da biblioteca React (react-dom, react-server, RSC)",
+   "lote_max_arquivos": 40,
+   "lote_max_caracteres": 22000
+  }
+ },
+ "grafo": {
+  "alcance_de_entrada": [
+   "rsc_servidor",
+   "ssr"
+  ],
+  "sinal_de_entrada": "recebe_payload_cliente",
+  "metodo_de_entrada": "decodeReply",
+  "utilitarios": [
+   "shared"
+  ],
+  "genericos": [
+   "call",
+   "apply",
+   "bind",
+   "push",
+   "pop",
+   "map",
+   "filter",
+   "forEach",
+   "then",
+   "catch",
+   "resolve",
+   "reject",
+   "get",
+   "set",
+   "has",
+   "delete",
+   "slice",
+   "join",
+   "toString",
+   "valueOf",
+   "constructor",
+   "error",
+   "warn",
+   "String",
+   "Number",
+   "Boolean",
+   "Array",
+   "Object",
+   "Error",
+   "isArray",
+   "keys",
+   "indexOf",
+   "concat"
+  ],
+  "sink_impacto": {
+   "eval": "RCE",
+   "function": "RCE",
+   "requiremodule": "RCE",
+   "__webpack_require__": "RCE",
+   "resolveserverreference": "referencia_indevida",
+   "loadserverreference": "RCE",
+   "escapetextforbrowser": "XSS",
+   "sanitizeurl": "XSS",
+   "parsemodelstring": "desserializacao",
+   "revivemodel": "desserializacao",
+   "getoutlinedmodel": "desserializacao"
+  },
+  "sink_impacto_padrao": "desserializacao",
+  "auto_referencia": {
+   "this": "classe"
+  },
+  "este": "this",
+  "max_ambiguo": 3,
+  "profundidade": 4,
+  "max_entradas": 200,
+  "max_por_entrada": 4,
+  "max_cadeias": 60,
+  "componentes_minimos": 1,
+  "teto_corpo": 200,
+  "teto_corpo_elo": 160
+ },
+ "corpus": {
+  "prefixo_tag": "v",
+  "pacote_componente": "^(?P<c>react[\\w-]*|scheduler)$",
+  "componentes_por_titulo": [
+   "Server Components",
+   "Server Actions",
+   "react-server-dom-webpack",
+   "react-server-dom-turbopack",
+   "react-server-dom-parcel",
+   "react-dom",
+   "Flight",
+   "SSR",
+   "hydrat",
+   "React DOM"
+  ],
+  "caminho_componente": "^packages/(?P<c>[\\w-]+)/",
+  "prefixo_fonte": "packages/",
+  "prefixo_testes": "",
+  "ignorar_commits": [
+   "[devtools]",
+   "bump",
+   "release",
+   "update version"
+  ],
+  "palavras_ignoradas": [
+   "react",
+   "facebook",
+   "meta",
+   "the",
+   "a",
+   "an",
+   "in",
+   "of",
+   "to",
+   "and",
+   "or",
+   "with",
+   "for",
+   "can",
+   "through",
+   "via",
+   "when",
+   "is",
+   "are",
+   "by",
+   "on",
+   "from",
+   "that",
+   "this",
+   "it",
+   "issue",
+   "vulnerability",
+   "security",
+   "fix",
+   "fixes",
+   "javascript",
+   "js",
+   "library"
+  ],
+  "classes": [
+   {
+    "nome": "RSC / Server Actions (desserialização, RCE)",
+    "regex": "(?i)server component|server action|flight|rsc|remote code"
+   },
+   {
+    "nome": "XSS no SSR",
+    "regex": "(?i)xss|cross-site|script|escape|ssr|markup"
+   },
+   {
+    "nome": "negação de serviço",
+    "regex": "(?i)denial|dos\\b|hang|infinite|cycle"
+   },
+   {
+    "nome": "exposição de código/segredo",
+    "regex": "(?i)expos|leak|source code|disclos"
+   },
+   {
+    "nome": "poluição de protótipo",
+    "regex": "(?i)prototype"
+   }
+  ],
+  "extras_retro": []
+ },
+ "integridade": {
+  "arquivo_fonte": "([\\p{L}\\p{N}_./-]+\\.(?:js|mjs|cjs|jsx|ts|tsx))",
+  "metodo": ":\\s*([\\p{L}\\p{N}_$]+)\\s*\\(?",
+  "classe_declarada": "(?i)\\bclass\\s+([\\p{L}\\p{N}_$]+)",
+  "classe_duble": "(?i)\\bclass\\s+([\\p{L}\\p{N}_$]*(?:Fake|Falso|Duble|Dubl[eê]|Stub|Mock|Spy|Dummy|Recording|Gravador|Espi[ãa]o|Simulad[\\p{L}\\p{N}_]*)[\\p{L}\\p{N}_$]*)",
+  "atribuicao": "(?:const|let|var)\\s+([\\p{L}\\p{N}_$]+)\\s*=\\s*new\\s+([\\p{L}\\p{N}_$.]+)\\s*\\(",
+  "saida_duble": "(?i)(?:^|[^\\p{L}\\p{N}_])(?:duble|dubl[eê]|fake|stub|mock|gravador|simulad[\\p{L}\\p{N}_]*|em[- ]mem[óo]ria|jest\\.fn|sinon|nock)(?:$|[^\\p{L}\\p{N}_])",
+  "constroi_acusada": "new\\s+[\\p{L}\\p{N}_$.]*\\b%s\\s*\\(([^;]{0,400})",
+  "usa_variavel": "\\b%s\\b",
+  "constroi_declarada": "new\\s+%s\\s*\\("
+ },
+ "ineditismo": {
+  "pacote": "react-server-dom-webpack",
+  "termo_nvd": "react",
+  "changelogs": [
+   "CHANGELOG.md"
+  ],
+  "genericas": [
+   "react",
+   "react-dom",
+   "jsx",
+   "props",
+   "element",
+   "fiber",
+   "node",
+   "js",
+   "shared",
+   "flow"
+  ]
+ },
+ "severidade": {
+  "partes_rebaixadas": [
+   "react-devtools",
+   "react-devtools-shared",
+   "react-devtools-shell",
+   "react-noop-renderer",
+   "react-test-renderer",
+   "internal-test-utils",
+   "jest-react",
+   "dom-event-testing-library"
+  ]
+ },
+ "sentinela": {
+  "tags": {
+   "linguagem": "javascript",
+   "framework": "react"
+  },
+  "tag_versao": "framework-version"
+ },
+ "lab": {
+  "modo": "pacotes_npm",
+  "pacotes_da_tag": [
+   "react",
+   "react-dom",
+   "react-server-dom-webpack"
+  ],
+  "carregar": [
+   "react",
+   "react-dom/server"
+  ],
+  "pacote_versao": "react",
+  "runtime": "Node.js 24 (imagem do acoplador node); react, react-dom e react-server-dom-webpack publicados no npm na versão da tag",
+  "linguagem_poc": "javascript",
+  "extensao_poc": ".js",
+  "inicio_poc": "'use strict';",
+  "falhas_poc": [
+   "ERRO_HARNESS",
+   "SyntaxError:",
+   "ReferenceError:",
+   "TypeError:",
+   "Error: Cannot find module",
+   "RangeError: Maximum call stack",
+   "The \"react-server\" condition must be enabled"
+  ],
+  "sinais_de_queda": [
+   "Segmentation fault",
+   "FATAL ERROR",
+   "Aborted",
+   "Assertion failed",
+   "core dumped"
+  ],
+  "codigos_rodou": [
+   0
+  ],
+  "tempo_preparo_s": 900,
+  "tempo_poc_s": 120,
+  "conferir": {
+   "classe": "react",
+   "constante": "package.json version"
+  },
+  "porta_http": 8000,
+  "max_workers": 1,
+  "max_servicos": 0,
+  "max_extensoes": 0,
+  "servicos": [],
+  "extensoes": {},
+  "intocaveis_texto": "a versão do Node.js e a dos pacotes do React são as da rodada e não mudam",
+  "controles": {
+   "positivo": "controle/positivo.js",
+   "negativo": "controle/negativo.js",
+   "harness": "controle/harness.js",
+   "rede": "controle/rede.js",
+   "trivial": "controle/trivial.js"
+  }
+ },
+ "prompts": {
+  "hipotese.sistema": "prompts/hipotese.sistema.txt",
+  "hipotese.pedido": "prompts/hipotese.pedido.txt",
+  "hipotese_cadeia.sistema": "prompts/hipotese_cadeia.sistema.txt",
+  "hipotese_cadeia.pedido": "prompts/hipotese_cadeia.pedido.txt",
+  "revisor.sistema": "prompts/revisor.sistema.txt",
+  "revisor.pedido": "prompts/revisor.pedido.txt",
+  "comprovador.sistema": "prompts/comprovador.sistema.txt",
+  "comprovador.pedido": "prompts/comprovador.pedido.txt",
+  "conserto.sistema": "prompts/conserto.sistema.txt",
+  "conserto.pedido": "prompts/conserto.pedido.txt",
+  "refutador.sistema": "prompts/refutador.sistema.txt",
+  "refutador.pedido": "prompts/refutador.pedido.txt",
+  "ameaca.sistema": "prompts/ameaca.sistema.txt",
+  "ameaca.pedido": "prompts/ameaca.pedido.txt",
+  "ameaca.alerta": "prompts/ameaca.alerta.txt",
+  "reprodutor.sistema": "prompts/reprodutor.sistema.txt",
+  "reprodutor.pedido": "prompts/reprodutor.pedido.txt",
+  "reprodutor.ambiente": "prompts/reprodutor.ambiente.txt"
+ }
+}

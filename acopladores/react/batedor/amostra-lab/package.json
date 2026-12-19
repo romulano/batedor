@@ -1,0 +1,11 @@
+{
+  "name": "amostra-lab-react",
+  "version": "19.3.1",
+  "private": true,
+  "description": "lab da amostra do acoplador react: os pacotes publicados, instalados no build da imagem (o autoteste roda sem rede)",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "19.3.1"
+  }
+}

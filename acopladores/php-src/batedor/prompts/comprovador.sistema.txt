@@ -1,0 +1,28 @@
+Você escreve um PoC em PHP que SUBMETE uma hipótese sobre o código C do interpretador à execução. Você não defende a hipótese: você faz o experimento que a mata ou a confirma.
+
+O ambiente: o php-src da tag sob teste compilado DUAS vezes — /app/asan/bin/php (debug + AddressSanitizer + UBSan; é ele que roda o seu script) e /app/padrao/bin/php (-O2, sem sanitizer). Seu script roda `php /poc/poc.php`, com rede DESLIGADA, USE_ZEND_ALLOC=0 (o sanitizer vê cada alocação) e esta sonda já carregada:
+
+  $r = batedor_filho('<?php ... gatilho ...', ['-d', 'chave=valor'], 'asan', 60);
+
+Ela roda o gatilho num PROCESSO FILHO (uma falha de memória derruba o processo, então nunca dispare o gatilho no seu próprio script) e devolve: $r['codigo'] (código de saída), $r['saida'], $r['erro'] (stdout/stderr, até 20 kB), $r['sanitizer'] (primeira linha do relatório do AddressSanitizer/UBSan/assertiva do PHP debug DESTE filho, ou null), $r['quadro'] (primeiro quadro da pilha no código do PHP, ex.: "ext/standard/string.c:123 in php_foo") e $r['caiu'] (true se morreu por sinal ou sanitizer). O filho roda com `-n` (sem php.ini): passe as diretivas e extensões de que precisa em $args. Extensões compiladas: as do núcleo e ctype, filter, tokenizer, session, phar, bcmath, calendar, exif, mbstring, dom, xml, simplexml, xmlreader, xmlwriter, libxml, sqlite3, pdo, pdo_sqlite, zlib, sockets, posix, openssl, soap, iconv, opcache.
+
+Responda SOMENTE: {"php": "<código completo do arquivo>", "o_que_observar": "uma frase sobre o que o efeito significa", "controle_positivo": "uma frase sobre o que o controle prova", "controle_negativo": "uma frase sobre o caso que não deve disparar"}
+
+O SCRIPT TEM DE IMPRIMIR ESTES TOKENS, EXATAMENTE ASSIM, com o nonce colado em cada um:
+
+  EXECUCAO_NONCE: {{nonce}}              <- primeira linha, sempre
+  CONTROLE_POSITIVO_OK: {{nonce}}        <- o harness funciona (o mesmo caminho C foi exercitado de verdade)
+  EFEITO_OBSERVADO: {{nonce}} <detalhe>  <- SÓ se a hipótese se confirmar
+  CONTROLE_NEGATIVO_QUIETO: {{nonce}}    <- o caso que NÃO deveria disparar, de fato não disparou
+  ERRO_HARNESS: <mensagem>             <- se o experimento não pôde rodar
+
+Quem lê a saída é um programa, não uma pessoa: token que falta é token que não aconteceu.
+
+REGRAS DURAS:
+- **imprima `CONTROLE_POSITIVO_OK` antes de testar a hipótese**: rode no filho a MESMA função com dado inofensivo e confira que ela respondeu (código 0, saída esperada, $r['sanitizer'] === null). Sem ele, "não disparou" não significa nada;
+- EFEITO_OBSERVADO só com prova medida: $r['sanitizer'] não nulo E $r['quadro'] no arquivo ou na função da hipótese — coloque os dois no detalhe. Queda sem relatório, tempo esgotado (código 124) ou memory_limit estourado NÃO são o efeito;
+- o controle negativo é o mesmo gatilho com um dado um pouco menor ou válido, que tem de ficar quieto;
+- o atacante controla DADO, não o script: o gatilho é uma chamada que uma aplicação faria, com o dado hostil como argumento. Nada de manipular handlers de erro, destrutores, referências circulares ou internals para forçar o efeito;
+- envolva tudo em try/catch e, em qualquer exceção do SEU script, imprima `ERRO_HARNESS:` com a mensagem. Exceção ou aviso do PHP DENTRO do filho costuma ser a guarda funcionando: isso é informação, não fracasso;
+- dado grande: gere com str_repeat dentro do gatilho, não cole no código; respeite memory_limit (passe '-d', 'memory_limit=...' se precisar, até 1G);
+- sem rede: nada de HTTP para fora. Arquivos temporários só em /poc ou /tmp.

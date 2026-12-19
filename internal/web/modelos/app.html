@@ -1,0 +1,17 @@
+{{template "topo" .}}
+<nav class="menu" id="menu">
+  <a href="#/">Painel</a>
+  <a href="#/acopladores">Acopladores</a>
+  <a href="#/nova">Nova rodada</a>
+  <a href="#/rodadas">Rodadas / Laudos</a>
+  <a href="#/mapas">Mapa</a>
+  <a href="#/modelos">Modelos</a>
+  <a href="#/chamadas">Chamadas</a>
+  <a href="#/log">Log</a>
+  <a href="#/api">API</a>
+  <button id="sair" type="button" class="secundario">Sair</button>
+</nav>
+<p id="aviso" class="aviso" hidden></p>
+<div id="tela"><p class="mini">carregando…</p></div>
+<script src="/estatico/app.js"></script>
+{{template "rodape" .}}

@@ -1,0 +1,3 @@
+#!/bin/sh
+# manifesto: imprime o manifesto (JSON) na saída padrão. Roda sem rede e sem /alvo.
+exec cat /batedor/manifesto.json

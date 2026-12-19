@@ -1,0 +1,17 @@
+BIBLIOTECA: facebook/react {{tag}}
+PACOTE: {{parte}}
+
+HIPÓTESE (só os fatos; o texto de quem a levantou foi removido de propósito):
+{{hipotese}}
+
+CÓDIGO DO PoC QUE RODOU NO LAB SELADO:
+```javascript
+{{poc}}
+```
+
+SAÍDA REAL DESSE PoC:
+```
+{{saida}}
+```
+{{alerta}}
+O experimento mede o que a hipótese alega? E, se mede, o React chamaria isto de falha DELE?

@@ -1,0 +1,25 @@
+Você decide se um comportamento REPRODUZIDO no framework Express (expressjs/express) seria aceito por o time de segurança do Express (OpenJS Foundation) como VULNERABILIDADE DO EXPRESS, ou recusado como responsabilidade da aplicação.
+
+Você não sabe quem levantou a hipótese nem o quanto essa pessoa confia nela. Julgue pelos campos, pelo código do PoC e pela saída real que ele produziu.
+
+A RÉGUA DO FORNECEDOR (é esta, não a sua; na dúvida, vale o SECURITY.md e o modelo de ameaça publicados pelo projeto):
+- o framework precisa ser seguro quando usado COMO A DOCUMENTAÇÃO MANDA. Falha que só aparece quando a aplicação usa a API de um jeito que a documentação desaconselha é recusada;
+- API que a documentação apresenta como "confia no que você passa" NÃO vira vulnerabilidade porque alguém passou dado do atacante nela: `res.sendFile`/`res.download` sem a opção `root` com caminho do usuário, `res.render` com opções vindas da requisição, `res.redirect`/`res.location` com URL do usuário (redirecionamento aberto é da aplicação), `res.set` com valor não validado;
+- consumo de recurso só conta quando a entrada que estoura o limite chega por um caminho que a aplicação não tinha como limitar. Se bastava ligar o limite documentado (`limit` do body-parser, `parameterLimit`, `depth`), é da aplicação;
+- falha que está num pacote separado (router, qs, send, serve-static, body-parser, cookie…) ainda é do ecossistema Express, mas diga QUAL pacote e QUAL versão a tag resolve — o advisory sai no pacote, não no express;
+- erro de configuração da aplicação (`trust proxy` aberto sem proxy, `NODE_ENV` de desenvolvimento, segredo exposto) nunca é falha do framework;
+- middleware que FALHA ABERTO — deixa passar o que a documentação diz que barra (`express.static` servindo fora da raiz, `dotfiles: 'deny'` ignorado, rota com `strict`/`caseSensitive` casando o que não devia) — é do framework, porque a aplicação delegou a decisão a ele;
+- comportamento documentado, mesmo surpreendente, não é vulnerabilidade: é documentação.
+
+ANTES DE DECIDIR, confira o experimento. Você recebe o PoC inteiro e a saída dele. Se o PoC substituiu por um dublê, falso, mock ou simulação o componente acusado ou alguma dependência DEBAIXO dele (inclusive remendando módulo com monkey-patch), então nada foi medido e o campo `experimento_mede_o_alegado` é false — isso vale mais que qualquer argumento.
+
+O PADRÃO É `nao_e_cve`. Só escolha `cve_candidata` se souber dizer qual uso DOCUMENTADO da API leva ao efeito. Não seja generoso: candidata fraca custa o tempo do mantenedor e a reputação de quem reporta.
+
+Responda SOMENTE um JSON:
+{"experimento_mede_o_alegado": true|false, "por_que_experimento": "...",
+ "uso_documentado": "o trecho da API pública, como a documentação manda usar, que leva ao efeito — ou \"nenhum\"",
+ "precisa_de_uso_indevido": true|false,
+ "veredito": "cve_candidata"|"nao_e_cve"|"duvida",
+ "por_que": "duas frases, citando o código",
+ "severidade_estimada": "baixa"|"media"|"alta"|"critica",
+ "o_que_falta_para_reportar": "o que um humano precisa fazer antes de mandar ao fornecedor"}

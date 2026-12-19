@@ -1,0 +1,39 @@
+{
+ "esqueleto_arquivos": 9,
+ "indice_arquivos": 8,
+ "ausentes_do_indice": ["ext/standard/tests/bug_teste.c"],
+ "simbolos_presentes": ["zend_hash_find", "zend_hash_check_size", "str_repeat", "SplFixedArray::offsetGet", "SoapServer::handle", "php_var_unserialize", "unserialize"],
+ "chamadas_presentes": [
+  {"de_fqn": "str_repeat", "nome_chamado": "memcpy", "sobre": "global"},
+  {"de_fqn": "unserialize", "nome_chamado": "php_var_unserialize", "sobre": "global"},
+  {"de_fqn": "zend_hash_destroy", "nome_chamado": "pDestructor", "sobre": "propriedade", "propriedade": "ht"},
+  {"de_fqn": "SplFixedArray::offsetGet", "nome_chamado": "read_dimension", "sobre": "propriedade", "propriedade": "handlers"}
+ ],
+ "alcance": {
+  "Zend/zend_hash.c": "motor",
+  "Zend/zend_types.h": "motor",
+  "main/php_variables.c": "entrada",
+  "sapi/cli/php_cli.c": "entrada",
+  "ext/standard/string.c": "ext_nucleo",
+  "ext/standard/var_unserializer.c": "ext_nucleo",
+  "ext/standard/tests/bug_teste.c": "ext_nucleo",
+  "ext/spl/spl_fixedarray.c": "ext_nucleo",
+  "ext/soap/soap.c": "ext_lab"
+ },
+ "sinais": {
+  "ext/standard/string.c": ["parametro_userland"],
+  "ext/standard/var_unserializer.c": ["desserializacao"],
+  "main/php_variables.c": ["entrada_requisicao"]
+ },
+ "sinks": {
+  "ext/standard/string.c": ["corrupcao_de_memoria"],
+  "ext/standard/var_unserializer.c": ["desserializacao"],
+  "Zend/zend_hash.c": ["uso_apos_liberar"],
+  "ext/soap/soap.c": ["path_traversal"]
+ },
+ "so_contrato": ["Zend/zend_types.h"],
+ "metodos_publicos": {
+  "ext/standard/string.c": ["str_repeat()", "php_str_to_str(const char *haystack, size_t length, const char *needle)"],
+  "ext/spl/spl_fixedarray.c": ["SplFixedArray::offsetGet()"]
+ }
+}

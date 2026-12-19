@@ -1,0 +1,5 @@
+
+ESTE ACHADO SÓ APARECE NUM LAB SOB MEDIDA, e o conferidor sobe o MESMO ambiente para o seu `reproduz.js` (aqui vale a exceção à regra de rede: os serviços abaixo respondem DENTRO do lab):
+{{descricao}}
+{{servidor}}
+Nos `passos`, inclua subir esse ambiente (com as versões exatas acima) — quem reproduz não tem o nosso lab. O `javascript` continua começando com `'use strict';`.

@@ -1,0 +1,17 @@
+INTERPRETADOR: php/php-src {{versao}} (tag {{tag}})
+COMPONENTE: {{parte}}  ({{arquivos}} arquivos)
+
+CLASSES QUE JÁ APARECERAM NO PHP-SRC (etapa 0, para repertório):
+{{vocabulario}}
+
+FALHAS JÁ CONHECIDAS NESTE COMPONENTE — NÃO repita nenhuma delas:
+{{conhecidas}}
+
+JÁ TENTADO NESTE COMPONENTE em ciclos anteriores (mude o ângulo):
+{{tentado}}
+{{mapa}}
+```c
+{{codigo}}
+```
+
+Que hipóteses valem o laboratório?

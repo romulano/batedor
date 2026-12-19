@@ -1,0 +1,17 @@
+{
+ "batedor_acoplador": 1,
+ "nome": "exemplo",
+ "versao": "0.1.0",
+ "tipo": "linguagem",
+ "titulo": "Exemplo (template)",
+ "linguagem": "exemplo",
+ "depende": [],
+ "comandos": ["manifesto", "autoteste"],
+ "pendente": "indexar, alcance e lab ainda não implementados",
+ "repositorio": {"nome": "dono/projeto", "url": "https://github.com/dono/projeto.git", "pacotes": []},
+ "ecossistema": {"tipo": "ghsa_repo", "ghsa": "dono/projeto"},
+ "versoes": {"politica": "ultima_estavel", "tag": "^v(\\d+)\\.(\\d+)\\.(\\d+)$"},
+ "fonte": {"caminhos": ["src"], "extensoes": [".ext"]},
+ "particao": {"raiz": "src", "extensoes": [".ext"]},
+ "sentinela": {"tags": {"linguagem": "exemplo"}, "tag_versao": "linguagem-version"}
+}

@@ -1,0 +1,5 @@
+{
+  "name": "amostra-react-batedor",
+  "private": true,
+  "description": "amostra mínima no formato do packages/ do facebook/react, para o autoteste do acoplador react"
+}

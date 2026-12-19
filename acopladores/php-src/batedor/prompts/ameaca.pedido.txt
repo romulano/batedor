@@ -1,0 +1,17 @@
+INTERPRETADOR: php/php-src {{tag}}
+COMPONENTE: {{parte}}
+
+HIPÓTESE (só os fatos; o texto de quem a levantou foi removido de propósito):
+{{hipotese}}
+
+CÓDIGO DO PoC QUE RODOU NO LAB SELADO (PHP asan da tag; o gatilho roda num filho):
+```php
+{{poc}}
+```
+
+SAÍDA REAL DESSE PoC:
+```
+{{saida}}
+```
+{{alerta}}
+O experimento mede o que a hipótese alega? E, se mede, o projeto PHP chamaria isto de falha de segurança?

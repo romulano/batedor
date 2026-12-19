@@ -1,0 +1,82 @@
+{
+ "esqueleto_arquivos": 11,
+ "indice_arquivos": 10,
+ "ausentes_do_indice": [
+  "src/Illuminate/Foundation/stubs/Modelo.php"
+ ],
+ "simbolos_presentes": [
+  "Illuminate\\Session\\Middleware\\StartSession::handle",
+  "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest"
+ ],
+ "chamadas_presentes": [
+  {
+   "de_fqn": "Illuminate\\Session\\Middleware\\StartSession::handle",
+   "nome_chamado": "unserialize",
+   "sobre": "global"
+  },
+  {
+   "de_fqn": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle",
+   "nome_chamado": "clean",
+   "sobre": "variavel",
+   "propriedade": "this"
+  }
+ ],
+ "alcance": {
+  "src/Illuminate/Http/Middleware/TrustHosts.php": "global_padrao",
+  "src/Illuminate/Http/Middleware/TrimStrings.php": "global_padrao",
+  "src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php": "global_padrao",
+  "src/Illuminate/Session/Middleware/StartSession.php": "grupo_padrao",
+  "src/Illuminate/Http/Request.php": "nucleo_http",
+  "src/Illuminate/Http/Concerns/InteractsWithInput.php": "nucleo_http"
+ },
+ "sinais": {
+  "src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php": [
+   "middleware"
+  ],
+  "src/Illuminate/Session/Middleware/StartSession.php": [
+   "middleware",
+   "recebe_request"
+  ],
+  "src/Illuminate/Http/Request.php": [
+   "superglobal"
+  ]
+ },
+ "sinks": {
+  "src/Illuminate/Session/Middleware/StartSession.php": [
+   "desserializacao"
+  ],
+  "src/Illuminate/Database/Query/Builder.php": [
+   "SQLi"
+  ],
+  "src/Illuminate/Http/Concerns/InteractsWithInput.php": [
+   "injecao_header"
+  ],
+  "src/Illuminate/Http/Middleware/TrimStrings.php": []
+ },
+ "so_contrato": [
+  "src/Illuminate/Contracts/Http/Kernel.php"
+ ],
+ "extends": {
+  "src/Illuminate/Http/Middleware/TrimStrings.php": [
+   "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest"
+  ]
+ },
+ "traits": {
+  "src/Illuminate/Http/Request.php": [
+   "Illuminate\\Http\\Concerns\\InteractsWithInput",
+   "Illuminate\\Support\\Traits\\Macroable"
+  ]
+ },
+ "abstratas": [
+  "src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php"
+ ],
+ "metodos_publicos": {
+  "src/Illuminate/Session/Middleware/StartSession.php": [
+   "handle($request, Closure $next)",
+   "static referencia(Request $request, string ...$nomes): ?array"
+  ],
+  "src/Illuminate/Database/Query/Builder.php": [
+   "orderByRaw($sql, $bindings = [])"
+  ]
+ }
+}

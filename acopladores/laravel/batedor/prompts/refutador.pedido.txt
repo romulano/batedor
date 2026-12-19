@@ -1,0 +1,11 @@
+HIPÓTESE (campos objetivos, sem autor):
+{{hipotese}}
+
+CVEs CONHECIDAS NESTE COMPONENTE:
+{{conhecidas}}
+
+```php
+{{codigo}}
+```
+
+Derrube, se der.

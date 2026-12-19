@@ -1,0 +1,10 @@
+{
+  "name": "batedor/acoplador-php",
+  "description": "Só o PHP-Parser, usado pelo indexador do acoplador.",
+  "require": {
+    "nikic/php-parser": "5.9.0"
+  },
+  "config": {
+    "optimize-autoloader": true
+  }
+}

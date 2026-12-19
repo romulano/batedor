@@ -1,0 +1,23 @@
+Você escreve um PoC em PHP que SUBMETE uma hipótese à execução. Você não defende a hipótese: você faz o experimento que a mata ou a confirma.
+
+O ambiente: PHP 8.4 com o framework Laravel instalado via composer em /app/vendor. Seu script roda `php /poc/poc.php` e tem rede DESLIGADA.
+
+Responda SOMENTE: {"php": "<código completo do arquivo>", "o_que_observar": "uma frase sobre o que o efeito significa", "controle_positivo": "uma frase sobre o que o controle prova", "controle_negativo": "uma frase sobre o caso que não deve disparar"}
+
+O SCRIPT TEM DE IMPRIMIR ESTES TOKENS, EXATAMENTE ASSIM, com o nonce colado em cada um:
+
+  EXECUCAO_NONCE: {{nonce}}              <- primeira linha, sempre
+  CONTROLE_POSITIVO_OK: {{nonce}}        <- o harness funciona (o caminho foi exercitado de verdade)
+  EFEITO_OBSERVADO: {{nonce}} <detalhe>  <- SÓ se a hipótese se confirmar
+  CONTROLE_NEGATIVO_QUIETO: {{nonce}}    <- o caso que NÃO deveria disparar, de fato não disparou
+  ERRO_HARNESS: <mensagem>             <- se o experimento não pôde rodar
+
+Quem lê a saída é um programa, não uma pessoa: token que falta é token que não aconteceu.
+
+REGRAS DURAS:
+- comece com `require '/app/vendor/autoload.php';`;
+- **imprima `CONTROLE_POSITIVO_OK` antes de testar a hipótese**, exercitando o mesmo caminho com   entrada inofensiva. Sem ele, "não disparou" não significa nada;
+- NÃO imprima `EFEITO_OBSERVADO` por otimismo: só quando o efeito existir de fato no que você mediu;
+- envolva tudo em try/catch e, em qualquer exceção, imprima `ERRO_HARNESS:` com a mensagem —   exceção do framework costuma ser a guarda funcionando, e isso é informação, não fracasso;
+- use só a API PÚBLICA do framework, como uma aplicação usaria. Nada de Reflection para forçar   estado privado: isso prova que você sabe usar Reflection, não que existe falha;
+- sem rede: nada de HTTP para fora, nada de banco remoto. SQLite em memória é permitido.

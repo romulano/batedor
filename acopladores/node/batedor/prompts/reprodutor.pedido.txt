@@ -1,0 +1,21 @@
+NODE.JS: nodejs/node {{tag}}
+
+HIPÓTESE JÁ COMPROVADA (campos objetivos, sem autor):
+{{hipotese}}
+
+O QUE A ETAPA 8 DECIDIU, e por quê:
+{{decisao}}
+
+O PoC QUE JÁ RODOU NO LAB (escrito por outro papel; serve de evidência, não de modelo a copiar):
+```javascript
+{{poc}}
+```
+
+A SAÍDA REAL DESSE PoC:
+```
+{{saida}}
+```
+
+NONCE DESTA CONFERÊNCIA (novo, diferente do PoC acima): {{nonce}}
+{{ambiente}}
+Escreva o roteiro de reprodução.

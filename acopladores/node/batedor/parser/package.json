@@ -1,0 +1,8 @@
+{
+  "name": "batedor-parser-js",
+  "private": true,
+  "description": "Parser do indexador do acoplador node (contrato v1)",
+  "dependencies": {
+    "@babel/parser": "7.28.5"
+  }
+}

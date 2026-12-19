@@ -1,0 +1,22 @@
+#!/usr/local/bin/node
+'use strict';
+/**
+ * Entrypoint do contrato de acoplador v1. O primeiro argumento é o comando; cada comando é um
+ * arquivo em /batedor/comandos/<comando>.js. Comando que o MANIFESTO não declara é "não
+ * implementado" (saída 3), mesmo que a imagem base traga o arquivo: é assim que o autoteste do
+ * Batedor descobre o que falta.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const c = require('/batedor/lib/comum');
+
+const comando = process.argv[2] || '';
+if (!/^[a-z][a-z-]{0,30}$/.test(comando)) {
+  fs.writeSync(2, 'uso: acoplador <comando> [argumentos]\n');
+  process.exit(2);
+}
+const arquivo = path.join(c.raizAcoplador(), 'comandos', comando + '.js');
+if (!(c.campo('comandos', []) || []).includes(comando) || !fs.existsSync(arquivo)) {
+  c.naoImplementado(comando);
+}
+Promise.resolve(require(arquivo)(process.argv.slice(3))).catch((e) => c.falhar(String((e && e.stack) || e)));

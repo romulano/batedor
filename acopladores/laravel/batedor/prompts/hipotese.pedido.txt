@@ -1,0 +1,17 @@
+FRAMEWORK: laravel/framework {{versao}} (tag {{tag}})
+COMPONENTE: {{parte}}  ({{arquivos}} arquivos)
+
+CLASSES QUE JÁ APARECERAM NESTE FRAMEWORK (etapa 0, para repertório):
+{{vocabulario}}
+
+CVEs JÁ CONHECIDAS NESTE COMPONENTE — NÃO repita nenhuma delas:
+{{conhecidas}}
+
+JÁ TENTADO NESTE COMPONENTE em ciclos anteriores (mude o ângulo):
+{{tentado}}
+{{mapa}}
+```php
+{{codigo}}
+```
+
+Que hipóteses valem o laboratório?

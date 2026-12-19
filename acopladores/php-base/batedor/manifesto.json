@@ -1,0 +1,18 @@
+{
+ "batedor_acoplador": 1,
+ "nome": "php",
+ "versao": "1.0.0",
+ "tipo": "linguagem",
+ "titulo": "PHP (php-src)",
+ "linguagem": "php",
+ "depende": [],
+ "comandos": ["manifesto", "autoteste"],
+ "pendente": "indexar, alcance e lab do php-src (C) entram na F8; esta imagem já serve de base para acopladores de framework PHP",
+ "repositorio": {"nome": "php/php-src", "url": "https://github.com/php/php-src.git", "pacotes": []},
+ "ecossistema": {"tipo": "ghsa_repo", "ghsa": "php/php-src"},
+ "versoes": {"politica": "ultima_estavel", "tag": "^php-(\\d+)\\.(\\d+)\\.(\\d+)$"},
+ "fonte": {"caminhos": ["Zend", "main", "ext"], "extensoes": [".c", ".h"]},
+ "particao": {"raiz": "", "extensoes": [".c", ".h"]},
+ "corpus": {"prefixo_tag": "php-"},
+ "sentinela": {"tags": {"linguagem": "php"}, "tag_versao": "linguagem-version"}
+}

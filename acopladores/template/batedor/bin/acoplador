@@ -1,0 +1,19 @@
+#!/bin/sh
+# Entrypoint do contrato v1: o primeiro argumento é o comando; cada comando é um executável em
+# /batedor/comandos/<comando>. Comando sem executável = "não implementado" (código 3), e é assim
+# que o autoteste do Batedor descobre o que falta. REGRA: só coloque em comandos/ o que o
+# manifesto declara em "comandos" (comando presente e não declarado reprova o autoteste).
+set -eu
+RAIZ=/batedor
+cmd="${1:-}"
+case "$cmd" in
+  ''|*[!a-z-]*)
+    echo "uso: acoplador <comando> [argumentos]" >&2
+    exit 2 ;;
+esac
+shift
+if [ -x "$RAIZ/comandos/$cmd" ]; then
+  exec "$RAIZ/comandos/$cmd" "$@"
+fi
+printf '{"erro":"nao_implementado","comando":"%s"}\n' "$cmd"
+exit 3

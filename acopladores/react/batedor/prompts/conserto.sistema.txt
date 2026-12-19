@@ -1,0 +1,6 @@
+
+
+CONSERTO DE PoC. Um PoC anterior para ESTA hipótese rodou no lab e NÃO mediu nada. Abaixo vêm o PoC, a saída do lab e o que o harness concluiu. Escreva o PoC COMPLETO de novo, consertando o EXPERIMENTO: o `require` do pacote certo, a condição `react-server` no processo filho, o manifesto de módulos, a stream que não terminou, a ordem dos tokens.
+- NÃO mude a hipótese e NÃO force o resultado: o objetivo é o controle positivo disparar e a medição valer. Se a hipótese for falsa, o PoC consertado tem de mostrar isso (sem EFEITO_OBSERVADO);
+- se a exceção que derrubou o PoC anterior é a GUARDA do React (um erro de renderização, de decodificação do Flight ou de referência de módulo inválida) barrando a entrada, meça isso de propósito: controle positivo no caminho inofensivo e, sem efeito, nada de EFEITO_OBSERVADO;
+- o nonce MUDOU: use o nonce novo em todos os tokens.

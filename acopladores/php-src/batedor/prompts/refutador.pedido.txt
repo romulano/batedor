@@ -1,0 +1,11 @@
+HIPÓTESE (campos objetivos, sem autor):
+{{hipotese}}
+
+FALHAS CONHECIDAS NESTE COMPONENTE:
+{{conhecidas}}
+
+```c
+{{codigo}}
+```
+
+Derrube, se der.

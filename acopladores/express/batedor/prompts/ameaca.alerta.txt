@@ -1,0 +1,5 @@
+
+ATENÇÃO — a checagem automática viu o seguinte e NÃO soube decidir sozinha:
+{{por_que}}
+Classe(s) em questão: {{classes}}
+Decida você: essa classe/função faz o papel da APLICAÇÃO (uma rota, um middleware, um handler de erro — legítimo, porque este modo acusa o Express e não o código do usuário), ou substitui um COLABORADOR que o Express chama para fazer justamente o trabalho que está sendo medido (e aí nada foi medido: `experimento_mede_o_alegado` é false)?

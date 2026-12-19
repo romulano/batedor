@@ -1,0 +1,5 @@
+
+ATENÇÃO — a checagem automática viu o seguinte e NÃO soube decidir sozinha:
+{{por_que}}
+Classe(s) ou função(ões) em questão: {{classes}}
+Decida você: isso é o papel da APLICAÇÃO (o código que chama a função com o dado externo — legítimo), ou o PoC escreveu um script hostil / substituiu a peça do interpretador que está sendo medida (e aí nada foi medido: `experimento_mede_o_alegado` é false)?

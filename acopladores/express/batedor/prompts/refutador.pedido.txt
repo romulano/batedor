@@ -1,0 +1,11 @@
+HIPÓTESE (campos objetivos, sem autor):
+{{hipotese}}
+
+CVEs CONHECIDAS NESTE TRECHO:
+{{conhecidas}}
+
+```javascript
+{{codigo}}
+```
+
+Derrube, se der.
