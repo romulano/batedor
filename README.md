@@ -1,13 +1,12 @@
 <p align="center"><img src="logo.png" alt="Batedor" width="420"></p>
 
-# Batedor
 
 O Batedor procura **falhas de segurança ainda não conhecidas** no código-fonte de linguagens e
 frameworks open source, e só aceita uma falha que um PoC tenha **provado por execução** num
 laboratório selado. Ele não audita aplicações: o alvo é o próprio interpretador ou framework
 (php-src, Laravel, Node.js, Express, React…).
 
-Quem levanta e testa hipóteses é um LLM (sempre pelo [alfred](#llm-pelo-alfred)). Quem decide é
+Quem levanta e testa hipóteses é um LLM (sempre pelo [arauto](#llm-pelo-arauto)). Quem decide é
 o programa: os vereditos saem de tabelas em código, a partir da saída real do PoC, nunca da
 opinião do modelo. O resultado é um laudo para um humano revisar e reportar ao fornecedor, e um
 export no formato do Sentinela.
@@ -67,7 +66,7 @@ copie [`acopladores/template`](acopladores/template/) e siga o [contrato](acopla
 
 - Docker (com Compose) e `make`. Todo o resto roda em container, inclusive os testes e a
   compilação.
-- O **alfred**, o serviço de LLM que roda no host. O Batedor nunca chama API de modelo
+- O **arauto** (antigo alfred), o serviço de LLM que roda no host. O Batedor nunca chama API de modelo
   diretamente.
 - Uma pasta de dados no host (padrão `/mnt/dados/batedor`).
 
@@ -98,7 +97,7 @@ $B mapa --acoplador laravel --tag v13.37.0           # mapa de leitura da tag
 $B rodada ensaio  --acoplador laravel                # confere tudo SEM chamar modelo
 $B rodada iniciar --acoplador laravel --horas 2 --memoria --memoria-use
 $B rodada laudo <id>                                 # o laudo em Markdown
-$B sondar                                            # uma chamada real e curta em cada casa do alfred
+$B sondar                                            # uma chamada real e curta em cada casa do arauto
 ```
 
 Para um alvo compilado (php-src), há ainda:
@@ -111,7 +110,7 @@ $B lab poc --acoplador php --tag php-8.6.0 --arquivo poc.php      # roda um PoC 
 No site: painel, acopladores, nova rodada, rodada ao vivo, achados, laudos, mapas, chamadas ao
 modelo, log, jobs e a tela **Modelos**.
 
-## LLM pelo alfred
+## LLM pelo arauto
 
 O modelo padrão, em todos os papéis, é `openrouter:deepseek/deepseek-v4.1-flash-1017`. A tela
 **Modelos** edita a política de duas formas: **simplificada** (campos e seletores, com um atalho
@@ -165,7 +164,7 @@ make verificar         # gofmt + go vet + go test -race, tudo em container
 | `internal/mapa`, `internal/corpus`, `internal/fonte` | mapa de leitura, falhas conhecidas, espelho git |
 | `internal/caca`, `internal/comprovacao`, `internal/nucleo` | ciclo de caça, etapas 8 e 9, vereditos |
 | `internal/lab`, `internal/sandbox` | lab selado e execução dos comandos dos acopladores |
-| `internal/llm`, `internal/sentinela` | alfred (roteador, política de modelos) e export do Sentinela |
+| `internal/llm`, `internal/sentinela` | arauto (roteador, política de modelos) e export do Sentinela |
 | `internal/web` | site (travas de segurança, telas, identidade visual) |
 | `internal/estados` | resultado tri-valorado: `indisponivel` nunca é `reprovou` |
 | `acopladores/` | o contrato, o template e os acopladores |

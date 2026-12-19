@@ -383,7 +383,7 @@ func TestT24CasaPreferidaInexistente(t *testing.T) {
 	}
 }
 
-func TestFixosDoAlfredConf(t *testing.T) {
+func TestFixosDoArautoConf(t *testing.T) {
 	// C5/C6: lista fixa em ordem; limite no primeiro leva ao segundo
 	r, ch, _ := roteadorDeTeste(t, "sorteio", nil, func(p *Politica) {
 		c := p.Papeis["hipotese"]
@@ -465,7 +465,7 @@ func TestAutoriaNuncaVaiAoPedido(t *testing.T) {
 	}
 }
 
-// A política padrão é a do dono: um modelo só (DeepSeek pelo OpenRouter, via alfred). Quem valida
+// A política padrão é a do dono: um modelo só (DeepSeek pelo OpenRouter, via arauto). Quem valida
 // é o mesmo modelo, e isso aparece como "mesmo_modelo" (nunca como outra casa).
 func TestPoliticaPadraoUmModeloSo(t *testing.T) {
 	pol := PoliticaPadrao()

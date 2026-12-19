@@ -70,8 +70,8 @@ func HistoricoPolitica(ctx context.Context, db *sql.DB, limite int) ([]VersaoPol
 const MaxSugestoesModelo = 100
 
 // SugestoesDeModelo junta os nomes de modelo que o editor simplificado oferece: os das políticas
-// passadas (padrão, mista, atual), os de todas as versões salvas e os que o alfred já atendeu
-// (diário, estado ok ou cache). É só sugestão: o campo aceita qualquer nome que o alfred conheça.
+// passadas (padrão, mista, atual), os de todas as versões salvas e os que o arauto já atendeu
+// (diário, estado ok ou cache). É só sugestão: o campo aceita qualquer nome que o arauto conheça.
 func SugestoesDeModelo(ctx context.Context, db *sql.DB, politicas ...Politica) ([]string, error) {
 	vistos := map[string]bool{}
 	add := func(p Politica) {

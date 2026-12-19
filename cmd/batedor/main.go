@@ -24,7 +24,7 @@ var comandos = []comando{
 	{"token", "mostra o token de acesso ao site (cria se não existir)", cmdToken},
 	{"estado", "mostra componentes e últimos jobs", cmdEstado},
 	{"diagnostico", "enfileira um diagnóstico e espera o resultado", cmdDiagnostico},
-	{"sondar", "faz uma chamada real e curta em cada casa do alfred", cmdSondar},
+	{"sondar", "faz uma chamada real e curta em cada casa do arauto", cmdSondar},
 	{"acoplador", "adicionar|listar|testar|aprovar|desativar: integra acopladores só pela imagem", cmdAcoplador},
 	{"mapa", "--acoplador NOME (--tag TAG | --retro-todas): mapa de leitura e retro-teste", cmdMapa},
 	{"lab", "preparar|controle --acoplador NOME --tag TAG: monta e prova o lab", cmdLab},

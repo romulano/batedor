@@ -53,7 +53,7 @@ func TestProxyRecusaRaiz(t *testing.T) {
 func TestWorkerDuracaoInvalida(t *testing.T) {
 	_, err := CarregarWorker(fonte(map[string]string{
 		"BATEDOR_DADOS": "/dados", "BATEDOR_DOCKER_URL": "http://p:2375",
-		"BATEDOR_ALFRED_URL": "http://a:8765/", "BATEDOR_IMAGEM": "batedor:dev",
+		"BATEDOR_ARAUTO_URL": "http://a:8765/", "BATEDOR_IMAGEM": "batedor:dev",
 		"BATEDOR_WORKER_PULSO": "abc",
 	}))
 	if err == nil || !strings.Contains(err.Error(), "BATEDOR_WORKER_PULSO") {
@@ -64,12 +64,12 @@ func TestWorkerDuracaoInvalida(t *testing.T) {
 func TestWorkerPadroes(t *testing.T) {
 	w, err := CarregarWorker(fonte(map[string]string{
 		"BATEDOR_DADOS": "/dados", "BATEDOR_DOCKER_URL": "http://p:2375",
-		"BATEDOR_ALFRED_URL": "http://a:8765/", "BATEDOR_IMAGEM": "batedor:dev",
+		"BATEDOR_ARAUTO_URL": "http://a:8765/", "BATEDOR_IMAGEM": "batedor:dev",
 	}))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if w.AlfredURL != "http://a:8765" || w.Pulso != 15*time.Second || !strings.HasPrefix(w.Nome, "worker-") {
+	if w.ArautoURL != "http://a:8765" || w.Pulso != 15*time.Second || !strings.HasPrefix(w.Nome, "worker-") {
 		t.Fatalf("valores inesperados: %+v", w)
 	}
 }

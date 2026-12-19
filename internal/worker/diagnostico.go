@@ -50,8 +50,8 @@ func Diagnostico(ctx context.Context, w *Worker, j *fila.Job) (any, error) {
 		}
 	}
 
-	alfred := w.checarAlfred(ctx)
-	add(alfred)
+	arauto := w.checarArauto(ctx)
+	add(arauto)
 
 	res := ResultadoDiagnostico{Verificacoes: vs, Resumo: map[estados.Resultado]int{}}
 	for _, v := range vs {

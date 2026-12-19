@@ -201,9 +201,9 @@ func cmdDiagnostico(ctx context.Context, args []string) error {
 	return verificacoesPorJob(ctx, "diagnostico", "diagnóstico", args)
 }
 
-// cmdSondar faz uma chamada real e curta em cada casa do alfred (prova de vida do LLM).
+// cmdSondar faz uma chamada real e curta em cada casa do arauto (prova de vida do LLM).
 func cmdSondar(ctx context.Context, args []string) error {
-	return verificacoesPorJob(ctx, "sondar_alfred", "sondagem do alfred", args)
+	return verificacoesPorJob(ctx, "sondar_arauto", "sondagem do arauto", args)
 }
 
 func verificacoesPorJob(ctx context.Context, tipo, rotulo string, args []string) error {

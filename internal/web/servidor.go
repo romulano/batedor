@@ -29,7 +29,7 @@ var modelosFS embed.FS
 var estaticoFS embed.FS
 
 // tiposPermitidos: o que a web pode enfileirar. Lista fechada; cresce a cada fase.
-var tiposPermitidos = map[string]bool{"diagnostico": true, "sondar_alfred": true,
+var tiposPermitidos = map[string]bool{"diagnostico": true, "sondar_arauto": true,
 	"acoplador_adicionar": true, "acoplador_testar": true, "mapa": true, "mapa_retro_todas": true,
 	"lab_preparar": true, "lab_controle": true, "rodada": true, "rodada_ensaio": true, "rodada_comprovar": true}
 

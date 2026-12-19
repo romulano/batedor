@@ -22,7 +22,7 @@ func montar(t *testing.T) *Worker {
 	}
 	t.Cleanup(func() { db.Close() })
 	w, err := Novo(config.Worker{
-		Dados: dir, DockerURL: "http://127.0.0.1:1", AlfredURL: "http://127.0.0.1:1",
+		Dados: dir, DockerURL: "http://127.0.0.1:1", ArautoURL: "http://127.0.0.1:1",
 		Imagem: "batedor:dev", Nome: "w-teste",
 	}, db, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	if err != nil {
@@ -43,7 +43,7 @@ func TestTipoDesconhecidoViraErro(t *testing.T) {
 	}
 }
 
-// Sem Docker e sem alfred: nada pode sair "reprovado". Docker vira indisponível e tudo que
+// Sem Docker e sem arauto: nada pode sair "reprovado". Docker vira indisponível e tudo que
 // dependia dele vira não avaliado.
 func TestDiagnosticoSemInfraNaoReprova(t *testing.T) {
 	ctx := context.Background()

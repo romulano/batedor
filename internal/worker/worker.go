@@ -42,7 +42,7 @@ func Novo(cfg config.Worker, db *sql.DB, log *slog.Logger) (*Worker, error) {
 	w := &Worker{Cfg: cfg, DB: db, Docker: cli, Log: log, HTTP: &http.Client{Timeout: 10 * time.Second}}
 	w.tipos = map[string]Executor{
 		"diagnostico":         Diagnostico,
-		"sondar_alfred":       SondarAlfred,
+		"sondar_arauto":       SondarArauto,
 		"acoplador_adicionar": AcopladorAdicionar,
 		"acoplador_testar":    AcopladorTestar,
 		"mapa":                Mapa,
@@ -74,28 +74,28 @@ func (w *Worker) checarDocker(ctx context.Context) Verificacao {
 	return Verificacao{"docker", estados.Passou, "proxy e Docker respondendo"}
 }
 
-func (w *Worker) checarAlfred(ctx context.Context) Verificacao {
+func (w *Worker) checarArauto(ctx context.Context) Verificacao {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, w.Cfg.AlfredURL+"/healthz", nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, w.Cfg.ArautoURL+"/healthz", nil)
 	if err != nil {
-		return Verificacao{"alfred", estados.Indisponivel, err.Error()}
+		return Verificacao{"arauto", estados.Indisponivel, err.Error()}
 	}
 	resp, err := w.HTTP.Do(req)
 	if err != nil {
-		return Verificacao{"alfred", estados.Indisponivel, err.Error()}
+		return Verificacao{"arauto", estados.Indisponivel, err.Error()}
 	}
 	resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return Verificacao{"alfred", estados.Indisponivel, fmt.Sprintf("/healthz respondeu %d", resp.StatusCode)}
+		return Verificacao{"arauto", estados.Indisponivel, fmt.Sprintf("/healthz respondeu %d", resp.StatusCode)}
 	}
-	return Verificacao{"alfred", estados.Passou, "/healthz ok (a prova com chamada real é o job sondar_alfred)"}
+	return Verificacao{"arauto", estados.Passou, "/healthz ok (a prova com chamada real é o job sondar_arauto)"}
 }
 
 func (w *Worker) pulso(ctx context.Context) {
 	estado := map[string]any{
 		"docker":    w.checarDocker(ctx),
-		"alfred":    w.checarAlfred(ctx),
+		"arauto":    w.checarArauto(ctx),
 		"job_atual": w.jobAtual.Load(),
 	}
 	if err := store.RegistrarComponente(ctx, w.DB, w.Cfg.Nome, "worker", versao.Versao, estado); err != nil {
@@ -114,7 +114,7 @@ func (w *Worker) Rodar(ctx context.Context) error {
 	if n, err := interromperRodadas(ctx, w.DB); err == nil && n > 0 {
 		w.Log.Warn("rodadas marcadas como interrompidas", "quantas", n)
 	}
-	w.Log.Info("worker no ar", "nome", w.Cfg.Nome, "docker", w.Cfg.DockerURL, "alfred", w.Cfg.AlfredURL)
+	w.Log.Info("worker no ar", "nome", w.Cfg.Nome, "docker", w.Cfg.DockerURL, "arauto", w.Cfg.ArautoURL)
 	w.pulso(ctx)
 	// O pulso bate à parte: um job (uma rodada) ocupa o worker por horas, e o site não pode
 	// mostrá-lo como parado enquanto trabalha.

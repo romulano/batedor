@@ -57,8 +57,8 @@ func TestDetectoresComMensagensReais(t *testing.T) {
 	}
 }
 
-// alfred falso: 200 direto, ou 202 + ticket que fica pronto depois de N consultas.
-type alfredFalso struct {
+// arauto falso: 200 direto, ou 202 + ticket que fica pronto depois de N consultas.
+type arautoFalso struct {
 	mu        sync.Mutex
 	modo      string
 	consultas int
@@ -66,11 +66,11 @@ type alfredFalso struct {
 	auth      string
 }
 
-func (f *alfredFalso) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+func (f *arautoFalso) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.auth = r.Header.Get("Authorization")
-	sucesso := `{"model":"opus","choices":[{"message":{"role":"assistant","content":"{\"ok\":true}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":10,"completion_tokens":3},"alfred":{"custo_usd":0.01,"sessao":"s1"}}`
+	sucesso := `{"model":"opus","choices":[{"message":{"role":"assistant","content":"{\"ok\":true}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":10,"completion_tokens":3},"arauto":{"custo_usd":0.01,"sessao":"s1"}}`
 	switch {
 	case r.Method == http.MethodPost && r.URL.Path == "/v1/chat/completions":
 		b, _ := io.ReadAll(r.Body)
@@ -80,7 +80,7 @@ func (f *alfredFalso) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			io.WriteString(w, sucesso)
 		case "ticket", "ticket_perdido", "ticket_falha":
 			w.WriteHeader(http.StatusAccepted)
-			io.WriteString(w, `{"id":"abc123","object":"alfred.job","status":"executando"}`)
+			io.WriteString(w, `{"id":"abc123","object":"arauto.job","status":"executando"}`)
 		case "limite":
 			w.WriteHeader(502)
 			io.WriteString(w, `{"error":{"message":"You've hit your 5-hour limit · resets 4:30pm (America/Sao_Paulo)","type":"claude_code_error"}}`)
@@ -110,16 +110,16 @@ func (f *alfredFalso) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func clienteDeTeste(t *testing.T, modo string) (*Alfred, *alfredFalso) {
-	f := &alfredFalso{modo: modo}
+func clienteDeTeste(t *testing.T, modo string) (*Arauto, *arautoFalso) {
+	f := &arautoFalso{modo: modo}
 	srv := httptest.NewServer(f)
 	t.Cleanup(srv.Close)
-	a := NovoAlfred(srv.URL+"/", "segredo")
+	a := NovoArauto(srv.URL+"/", "segredo")
 	a.Relogio = novoRelogio()
 	return a, f
 }
 
-func TestAlfredDiretoETicket(t *testing.T) {
+func TestArautoDiretoETicket(t *testing.T) {
 	a, f := clienteDeTeste(t, "direto")
 	r, err := a.Chamar(context.Background(), Pedido{Modelo: "opus", Mensagens: msg, MaxTokens: 100, Esforco: "high"})
 	if err != nil || r.Texto != `{"ok":true}` || r.TokensIn != 10 || r.CustoBackend != 0.01 {
@@ -222,7 +222,7 @@ func TestExecutorRepeteEDesiste(t *testing.T) {
 		io.WriteString(w, `{"error":{"message":"fila cheia: nenhuma vaga livre","type":"claude_code_error"}}`)
 	}))
 	defer srv.Close()
-	a := NovoAlfred(srv.URL, "")
+	a := NovoArauto(srv.URL, "")
 	rel := novoRelogio()
 	a.Relogio = rel
 	pol := PoliticaMista()

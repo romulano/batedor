@@ -17,7 +17,7 @@ import (
 // para todas as perguntas do worker, não só para uma rodada.
 type motorLLM struct {
 	mu        sync.Mutex
-	alfred    *llm.Alfred
+	arauto    *llm.Arauto
 	executor  *llm.Executor
 	roteador  *llm.Roteador
 	politicaN int64
@@ -42,23 +42,23 @@ func (w *Worker) LLM(ctx context.Context) (*llm.Roteador, *llm.Executor, error) 
 	if w.llm.roteador != nil && id == w.llm.politicaN {
 		return w.llm.roteador, w.llm.executor, nil
 	}
-	token, err := lerToken(w.Cfg.AlfredToken)
+	token, err := lerToken(w.Cfg.ArautoToken)
 	if err != nil {
-		w.Log.Warn("token do alfred não lido: chamadas de modelo vão falhar com 401", "arquivo", w.Cfg.AlfredToken, "erro", err)
+		w.Log.Warn("token do arauto não lido: chamadas de modelo vão falhar com 401", "arquivo", w.Cfg.ArautoToken, "erro", err)
 	}
-	a := llm.NovoAlfred(w.Cfg.AlfredURL, token)
+	a := llm.NovoArauto(w.Cfg.ArautoURL, token)
 	x := llm.NovoExecutor(a, w.DB, w.Log, pol)
 	r, err := llm.NovoRoteador(pol, x, nil)
 	if err != nil {
 		return nil, nil, err
 	}
-	w.llm.alfred, w.llm.executor, w.llm.roteador, w.llm.politicaN = a, x, r, id
+	w.llm.arauto, w.llm.executor, w.llm.roteador, w.llm.politicaN = a, x, r, id
 	return r, x, nil
 }
 
-// SondarAlfred faz UMA chamada real e curta em cada casa da política (modelo simples, sem
+// SondarArauto faz UMA chamada real e curta em cada casa da política (modelo simples, sem
 // cache). É a prova de vida do LLM: /healthz não chama modelo.
-func SondarAlfred(ctx context.Context, w *Worker, j *fila.Job) (any, error) {
+func SondarArauto(ctx context.Context, w *Worker, j *fila.Job) (any, error) {
 	r, x, err := w.LLM(ctx)
 	if err != nil {
 		return nil, err

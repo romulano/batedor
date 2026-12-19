@@ -91,7 +91,7 @@ func lerPedido(tipo string, corpo json.RawMessage) (any, error) {
 		return nil
 	}
 	switch tipo {
-	case "diagnostico", "sondar_alfred":
+	case "diagnostico", "sondar_arauto":
 		var p pedidoVazio
 		return p, estrito(&p)
 	case "acoplador_adicionar":

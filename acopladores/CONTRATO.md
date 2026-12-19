@@ -36,7 +36,7 @@ O container é criado pelo proxy do Docker, e só com o rótulo `batedor.gerenci
 | `/alvo` | só leitura | o código da tag, já extraído pelo Batedor (só os caminhos de `fonte.caminhos`; sem links simbólicos) |
 | `/saida` | escrita | onde o comando grava os arquivos dele |
 
-Variável de ambiente: `BATEDOR_CONTRATO=1`. O acoplador **nunca** recebe o token do alfred nem o banco.
+Variável de ambiente: `BATEDOR_CONTRATO=1`. O acoplador **nunca** recebe o token do arauto nem o banco.
 
 ### Códigos de saída
 

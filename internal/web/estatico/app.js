@@ -255,7 +255,7 @@ async function telaPainel(corpo) {
       { t: "nome", v: (c) => c.nome }, { t: "papel", v: (c) => c.papel },
       { t: "situação", v: (c) => selo(c.vivo ? "vivo" : "parado") },
       { t: "docker (pelo proxy)", v: (c) => selo(c.estado && c.estado.docker ? c.estado.docker.resultado : "") },
-      { t: "alfred", v: (c) => selo(c.estado && c.estado.alfred ? c.estado.alfred.resultado : "") },
+      { t: "arauto", v: (c) => selo(c.estado && c.estado.arauto ? c.estado.arauto.resultado : "") },
       { t: "job atual", v: (c) => (c.estado && c.estado.job_atual ? link("#" + c.estado.job_atual, "#/job/" + c.estado.job_atual) : "—") },
       { t: "última notícia", v: (c) => "há " + c.idade_segundos + " s", c: "mini" },
     ], d.componentes, null, "nenhum componente deu notícia ainda (o worker está de pé?)");
@@ -267,7 +267,7 @@ async function telaPainel(corpo) {
     corpo.replaceChildren(
       filhos(el("div", "acoes"),
         botao("Rodar diagnóstico", async () => ir("#/job/" + (await enfileirar("diagnostico")))),
-        botao("Sondar alfred", async () => ir("#/job/" + (await enfileirar("sondar_alfred"))), true),
+        botao("Sondar arauto", async () => ir("#/job/" + (await enfileirar("sondar_arauto"))), true),
         link("Nova rodada", "#/nova")),
       cartao("Componentes", mini("Indisponível não é reprovado: é ausência de evidência."), comps),
       cartao("Rodada no ar", linhaRodadaViva(d.rodada_viva)),
@@ -765,7 +765,7 @@ async function telaModelos(corpo) {
     const nomes = new Set(d.sugestoes_modelo || []);
     for (const c of pol.casas || []) for (const m of Object.values(c.modelos || {})) if (m) nomes.add(m);
     for (const m of [...nomes].sort()) { const o = el("option"); o.value = m; sug.append(o); }
-    const modelo = (id, v) => { const i = el("input"); i.id = id; i.value = v || ""; i.setAttribute("list", "sug-modelos"); i.placeholder = "modelo no alfred"; i.spellcheck = false; i.className = "modelo"; return i; };
+    const modelo = (id, v) => { const i = el("input"); i.id = id; i.value = v || ""; i.setAttribute("list", "sug-modelos"); i.placeholder = "modelo no arauto"; i.spellcheck = false; i.className = "modelo"; return i; };
 
     // casas
     const casas = (pol.casas || []).map((c) => Object.assign({}, c, { modelos: Object.assign({}, c.modelos) }));
@@ -856,7 +856,7 @@ async function telaModelos(corpo) {
     trocar(simples, sug,
       el("h3", "", "Atalho"),
       filhos(el("div", "linha-form"), unico, bUnico),
-      mini("Escreva (ou escolha) um modelo do alfred e ele vira a única casa, em todos os níveis e papéis."),
+      mini("Escreva (ou escolha) um modelo do arauto e ele vira a única casa, em todos os níveis e papéis."),
       el("h3", "", "Geral"),
       filhos(el("div", "grade"),
         campo("modo de escolha da casa", fModo),
@@ -866,7 +866,7 @@ async function telaModelos(corpo) {
         campo("tentativas no mesmo modelo", fTent)),
       filhos(el("div", "opcoes"), lReserva, lMesmo),
       el("h3", "", "Casas e modelos"),
-      mini("Uma casa é um conjunto de modelos do alfred; cada nível (forte, alternativo, simples) aponta para um modelo."),
+      mini("Uma casa é um conjunto de modelos do arauto; cada nível (forte, alternativo, simples) aponta para um modelo."),
       tabCasas,
       filhos(el("div", "acoes"), botao("+ casa", async () => { const p = coletar(); p.casas.push({ nome: "", modelos: {} }); pol = p; desenhar(); }, true)),
       el("h3", "", "Papéis"),
@@ -881,7 +881,7 @@ async function telaModelos(corpo) {
   const papeisResumo = Object.entries(d.politica.papeis || {}).map(([k, v]) => Object.assign({ papel: k }, v));
   filhos(corpo,
     cartao("Política de modelos (#" + d.id + (d.id ? "" : ", a padrão") + ")",
-      mini("Só o alfred. Uma política por instalação; validada antes de salvar; a anterior fica no histórico."),
+      mini("Só o arauto. Uma política por instalação; validada antes de salvar; a anterior fica no histórico."),
       pares([["modo", d.politica.modo], ["casas", (d.politica.casas || []).map((c) => c.nome + " (" + Object.entries(c.modelos || {}).map(([n, m]) => n + ": " + m).join(", ") + ")").join(" · ")],
         ["concorrência", d.politica.concorrencia], ["espera por limite", d.politica.espera_s + " s × " + d.politica.max_esperas],
         ["reserva automática", d.politica.reserva_automatica ? "sim" : "não"], ["um modelo só", d.politica.mesmo_modelo ? "sim" : "não"]]),
@@ -902,7 +902,7 @@ async function telaModelos(corpo) {
         }),
         botao("Carregar a padrão", async () => carregar(d.padrao, "padrão (um modelo só) carregada (ainda não salva)"), true),
         d.mista ? botao("Carregar a mista", async () => carregar(d.mista, "mista (claude + gpt) carregada (ainda não salva)"), true) : null,
-        botao("Sondar alfred", async () => ir("#/job/" + (await enfileirar("sondar_alfred"))), true))),
+        botao("Sondar arauto", async () => ir("#/job/" + (await enfileirar("sondar_arauto"))), true))),
     cartao("Histórico", tabela([{ t: "#", v: (h) => h.id }, { t: "autor", v: (h) => h.autor }, { t: "criada", v: (h) => quando(h.criada_em) },
       { t: "", v: (h) => botao("carregar no editor", async () => { const x = await api("/api/modelos/" + h.id); carregar(x.politica, "versão #" + h.id + " carregada (ainda não salva)"); }, true) }],
     d.historico, null, "nenhuma edição: vale a política padrão")));
@@ -941,7 +941,7 @@ async function telaChamadas(corpo) {
   for (const f of [fPapel, fEstado]) f.addEventListener("change", () => carregar(false).catch((e) => aviso(e.message, true)));
   fRodada.addEventListener("change", () => carregar(false).catch((e) => aviso(e.message, true)));
   await carregar(false);
-  filhos(corpo, cartao("Chamadas ao LLM (diário)", mini("Corpo íntegro, recusas, limites e esperas. O token do alfred nunca é gravado."),
+  filhos(corpo, cartao("Chamadas ao LLM (diário)", mini("Corpo íntegro, recusas, limites e esperas. O token do arauto nunca é gravado."),
     filhos(el("div", "linha-form"), fRodada, fPapel, fEstado), totais, lista,
     filhos(el("div", "acoes"), botao("Mais antigas", () => carregar(true), true))));
 }

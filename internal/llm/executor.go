@@ -42,7 +42,7 @@ func doContexto(ctx context.Context) (any, any) {
 // Executor é o Chamador real: repete falhas passageiras com espera, usa o cache, grava o
 // diário e reconhece recusa no texto. Uma instância por worker (o semáforo é dela).
 type Executor struct {
-	Alfred        *Alfred
+	Arauto        *Arauto
 	DB            *sql.DB // nil = sem cache nem diário (testes)
 	Log           *slog.Logger
 	Rel           Relogio
@@ -54,7 +54,7 @@ type Executor struct {
 }
 
 // NovoExecutor com os padrões do antigo (backoff 2 s → 90 s).
-func NovoExecutor(a *Alfred, db *sql.DB, log *slog.Logger, pol Politica) *Executor {
+func NovoExecutor(a *Arauto, db *sql.DB, log *slog.Logger, pol Politica) *Executor {
 	if log == nil {
 		log = slog.Default()
 	}
@@ -63,7 +63,7 @@ func NovoExecutor(a *Alfred, db *sql.DB, log *slog.Logger, pol Politica) *Execut
 		conc = 1
 	}
 	return &Executor{
-		Alfred: a, DB: db, Log: log, Rel: a.Relogio,
+		Arauto: a, DB: db, Log: log, Rel: a.Relogio,
 		MaxTentativas: pol.MaxTentativas,
 		BackoffBase:   2 * time.Second,
 		BackoffMax:    90 * time.Second,
@@ -79,7 +79,7 @@ func ChaveCache(p Pedido) string {
 		Mensagens []Mensagem `json:"mensagens"`
 		MaxTokens int        `json:"max_tokens"`
 		Esforco   string     `json:"esforco"`
-	}{"alfred", p.Modelo, p.Mensagens, p.MaxTokens, p.Esforco})
+	}{"arauto", p.Modelo, p.Mensagens, p.MaxTokens, p.Esforco})
 	s := sha256.Sum256(b)
 	return hex.EncodeToString(s[:])
 }
@@ -99,12 +99,12 @@ func (x *Executor) Chamar(ctx context.Context, casa, papel string, p Pedido) (*R
 			return nil, ctx.Err()
 		}
 	}
-	alfred := *x.Alfred
-	alfred.AoCriarTicket = func(c context.Context, id string) { x.ticketCriado(c, id, casa, papel, p.Modelo) }
+	arauto := *x.Arauto
+	arauto.AoCriarTicket = func(c context.Context, id string) { x.ticketCriado(c, id, casa, papel, p.Modelo) }
 
 	tent, perdidos := 0, 0
 	for {
-		r, err := alfred.Chamar(ctx, p)
+		r, err := arauto.Chamar(ctx, p)
 		if err == nil {
 			r.Tentativas = tent
 			if r.Ticket != "" {
@@ -226,7 +226,7 @@ func (x *Executor) ticketFim(ctx context.Context, id, estado string) {
 }
 
 // diario grava uma linha por chamada. Falha de registro nunca derruba a rodada.
-// Nunca entram: token, cabeçalhos, configuração do alfred.
+// Nunca entram: token, cabeçalhos, configuração do arauto.
 func (x *Executor) diario(ctx context.Context, estado, casa, papel string, p Pedido, r *Resposta, e *Erro, tent int, chave string) {
 	if x.DB == nil {
 		return

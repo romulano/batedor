@@ -1,4 +1,4 @@
-// Package llm fala com modelos de linguagem SÓ pelo alfred (D3): cliente HTTP com
+// Package llm fala com modelos de linguagem SÓ pelo arauto (D3): cliente HTTP com
 // ticket, classificação de falhas, roteador entre casas, cache, diário e papéis.
 package llm
 
@@ -48,7 +48,7 @@ type Erro struct {
 	Classe  Classe
 	Msg     string
 	Esperar time.Duration // limite com horário de reset conhecido (0 = não se sabe)
-	// TicketPerdido: o alfred esqueceu o ticket (reiniciou, expulsou). A pergunta é refeita
+	// TicketPerdido: o arauto esqueceu o ticket (reiniciou, expulsou). A pergunta é refeita
 	// sem contar como tentativa: não é culpa do modelo.
 	TicketPerdido bool
 }
@@ -69,7 +69,7 @@ func novoErro(c Classe, formato string, args ...any) *Erro {
 }
 
 // Detectores. Os três primeiros vêm literalmente do antigo (testados com mensagens reais
-// do alfred.log); os "extra" fecham as lacunas que lá gastavam 6 retentativas à toa.
+// do arauto.log); os "extra" fecham as lacunas que lá gastavam 6 retentativas à toa.
 var (
 	reLimite = regexp.MustCompile(`(?i)hit your .*limit|usage limit|limit reached|out of (?:usage )?credits|` +
 		`quota|rate.?limit|too many requests|\b429\b`)

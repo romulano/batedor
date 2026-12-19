@@ -111,9 +111,9 @@ func CarregarWeb(get Fonte) (Web, error) {
 type Worker struct {
 	Dados     string
 	DockerURL string
-	AlfredURL string
-	// AlfredToken: arquivo com o token do alfred (só o worker lê; acoplador nunca recebe).
-	AlfredToken string
+	ArautoURL string
+	// ArautoToken: arquivo com o token do arauto (só o worker lê; acoplador nunca recebe).
+	ArautoToken string
 	Imagem      string
 	Nome        string
 	// DadosHost: a mesma pasta de dados vista pelo host (o Docker monta caminhos do host).
@@ -134,7 +134,7 @@ func CarregarWorker(get Fonte) (Worker, error) {
 	w := Worker{
 		Dados:     c.caminhoAbsoluto("BATEDOR_DADOS"),
 		DockerURL: c.exigir("BATEDOR_DOCKER_URL"),
-		AlfredURL: strings.TrimRight(c.exigir("BATEDOR_ALFRED_URL"), "/"),
+		ArautoURL: strings.TrimRight(c.exigir("BATEDOR_ARAUTO_URL"), "/"),
 		Imagem:    c.exigir("BATEDOR_IMAGEM"),
 		Nome:      nome,
 		Intervalo: c.duracao("BATEDOR_WORKER_INTERVALO", 2*time.Second),
@@ -142,9 +142,9 @@ func CarregarWorker(get Fonte) (Worker, error) {
 	}
 	w.DadosHost = c.opcional("BATEDOR_DADOS_HOST", "")
 	w.TiposAcoplador = Lista(c.opcional("BATEDOR_TIPOS_ACOPLADOR", "linguagem,framework"))
-	w.AlfredToken = c.opcional("BATEDOR_ALFRED_TOKEN_ARQUIVO", "")
-	if w.AlfredToken == "" && w.Dados != "" {
-		w.AlfredToken = filepath.Join(w.Dados, "segredos", "alfred.token")
+	w.ArautoToken = c.opcional("BATEDOR_ARAUTO_TOKEN_ARQUIVO", "")
+	if w.ArautoToken == "" && w.Dados != "" {
+		w.ArautoToken = filepath.Join(w.Dados, "segredos", "arauto.token")
 	}
 	return w, c.erro()
 }

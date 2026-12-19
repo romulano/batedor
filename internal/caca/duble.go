@@ -11,7 +11,7 @@ import (
 	"batedor/internal/llm"
 )
 
-// Duble é um "modelo" roteirizado: responde cada papel sem chamar alfred. Serve ao ENSAIO de
+// Duble é um "modelo" roteirizado: responde cada papel sem chamar arauto. Serve ao ENSAIO de
 // ponta a ponta (rodada com o lab de verdade e nenhum modelo) e aos testes. Cada hipótese que
 // ele levanta diz, em `como_testar`, que controle o comprovador vai escrever:
 //

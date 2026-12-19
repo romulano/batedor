@@ -8,7 +8,7 @@
 #   web     só para publicar a porta do site no loopback do host.
 #   docker  interna (sem internet): worker <-> proxy-docker.
 #   saida   internet do worker (clone de repositório, OSV/GHSA — fases seguintes).
-#   alfred  rede externa onde o alfred atende (configurável).
+#   arauto  rede externa onde o arauto atende (configurável).
 
 name: batedor
 
@@ -55,14 +55,14 @@ services:
       <<: *ambiente
       BATEDOR_DADOS: /dados
       BATEDOR_DOCKER_URL: "http://proxy-docker:2375"
-      BATEDOR_ALFRED_URL: "${BATEDOR_ALFRED_URL:?defina BATEDOR_ALFRED_URL no .env}"
+      BATEDOR_ARAUTO_URL: "${BATEDOR_ARAUTO_URL:?defina BATEDOR_ARAUTO_URL no .env}"
       BATEDOR_IMAGEM: "batedor:${BATEDOR_VERSAO:-dev}"
       BATEDOR_WORKER_NOME: worker
       # o worker monta subpastas dos dados nos containers de acoplador: precisa do caminho no host
       BATEDOR_DADOS_HOST: "${BATEDOR_DADOS_HOST:?}"
     volumes:
       - "${BATEDOR_DADOS_HOST:?}:/dados"
-    networks: [docker, saida, alfred]
+    networks: [docker, saida, arauto]
     depends_on:
       proxy-docker:
         condition: service_healthy
@@ -91,6 +91,6 @@ networks:
   docker:
     internal: true
   saida: {}
-  alfred:
+  arauto:
     external: true
-    name: ${BATEDOR_REDE_ALFRED:?defina BATEDOR_REDE_ALFRED no .env}
+    name: ${BATEDOR_REDE_ARAUTO:?defina BATEDOR_REDE_ARAUTO no .env}

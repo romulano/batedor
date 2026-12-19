@@ -355,7 +355,7 @@ func RodadaEnsaio(ctx context.Context, w *Worker, j *fila.Job) (any, error) {
 	}
 	out["lab_sob_medida"] = map[string]any{"ligado": !p.SemSobMedida && prompts.Grupos["sob_medida"], "servicos": imgs}
 	if p.Duble {
-		add(Verificacao{"modelos", "passou", "dublê: nenhuma chamada ao alfred"})
+		add(Verificacao{"modelos", "passou", "dublê: nenhuma chamada ao arauto"})
 	} else {
 		pol, _, err := llm.PoliticaAtual(ctx, w.DB)
 		if err != nil {
@@ -365,11 +365,11 @@ func RodadaEnsaio(ctx context.Context, w *Worker, j *fila.Job) (any, error) {
 			for _, c := range pol.Casas {
 				casas = append(casas, c.Nome)
 			}
-			_, errTok := os.Stat(w.Cfg.AlfredToken)
+			_, errTok := os.Stat(w.Cfg.ArautoToken)
 			r := "passou"
 			det := fmt.Sprintf("política modo %s, casas %v", pol.Modo, casas)
 			if errTok != nil {
-				r, det = "reprovou", det+" · token do alfred AUSENTE (as chamadas vão falhar com 401)"
+				r, det = "reprovou", det+" · token do arauto AUSENTE (as chamadas vão falhar com 401)"
 			}
 			add(Verificacao{"modelos", estados.Resultado(r), det})
 		}

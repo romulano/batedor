@@ -31,7 +31,7 @@ var esforcos = map[string]bool{"": true, "low": true, "medium": true, "high": tr
 // EsforcosConhecidos: os valores de PapelCfg.Esforco, na ordem (vazio = o padrão do modelo).
 var EsforcosConhecidos = []string{"low", "medium", "high", "xhigh", "max"}
 
-// Casa é um conjunto de modelos servidos pelo alfred sob o mesmo dono (ex.: claude, gpt).
+// Casa é um conjunto de modelos servidos pelo arauto sob o mesmo dono (ex.: claude, gpt).
 type Casa struct {
 	Nome    string            `json:"nome"`
 	Modelos map[string]string `json:"modelos"` // nível -> modelo
@@ -64,8 +64,8 @@ type Politica struct {
 // Papéis do motor. A ordem é a das etapas.
 var PapeisConhecidos = []string{"classificador", "hipotese", "revisor", "comprovador", "juiz_lab", "refutador", "ameaca", "reprodutor"}
 
-// ModeloPadrao: o modelo que o dono escolheu para o Batedor (18/12/2026), servido pelo alfred
-// através do OpenRouter. O prefixo "openrouter:" é como o alfred escolhe o provedor.
+// ModeloPadrao: o modelo que o dono escolheu para o Batedor (18/12/2026), servido pelo arauto
+// através do OpenRouter. O prefixo "openrouter:" é como o arauto escolhe o provedor.
 const ModeloPadrao = "openrouter:deepseek/deepseek-v4.1-flash-1017"
 
 // PoliticaPadrao: política de UM modelo só (DeepSeek V4.1 Flash 1017 pelo OpenRouter), decisão do

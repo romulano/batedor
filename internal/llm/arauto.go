@@ -11,13 +11,13 @@ import (
 	"time"
 )
 
-// Mensagem no formato OpenAI que o alfred aceita.
+// Mensagem no formato OpenAI que o arauto aceita.
 type Mensagem struct {
 	Role    string `json:"role"`
 	Content string `json:"content"`
 }
 
-// Pedido é uma chamada a um modelo específico. O alfred decide o provedor pelo nome do modelo.
+// Pedido é uma chamada a um modelo específico. O arauto decide o provedor pelo nome do modelo.
 type Pedido struct {
 	Modelo     string
 	Mensagens  []Mensagem
@@ -54,22 +54,22 @@ type Falha struct {
 	Detalhe string `json:"detalhe"`
 }
 
-// Alfred é o cliente HTTP. Sempre pede ticket: a chamada responde em até PrazoResposta e,
+// Arauto é o cliente HTTP. Sempre pede ticket: a chamada responde em até PrazoResposta e,
 // se o modelo demorar mais, vira ticket consultado a cada Intervalo.
-type Alfred struct {
+type Arauto struct {
 	Base          string
 	Token         string
 	HTTP          *http.Client
-	PrazoResposta time.Duration // timeout_seconds mandado ao alfred (evita a corrida do antigo)
+	PrazoResposta time.Duration // timeout_seconds mandado ao arauto (evita a corrida do antigo)
 	Intervalo     time.Duration // polling do ticket
 	Relogio       Relogio
 	// AoCriarTicket é chamado com o id ANTES do polling (o chamador grava no banco).
 	AoCriarTicket func(ctx context.Context, id string)
 }
 
-// NovoAlfred com os padrões do Batedor.
-func NovoAlfred(base, token string) *Alfred {
-	return &Alfred{
+// NovoArauto com os padrões do Batedor.
+func NovoArauto(base, token string) *Arauto {
+	return &Arauto{
 		Base:          strings.TrimRight(base, "/"),
 		Token:         token,
 		HTTP:          &http.Client{},
@@ -105,13 +105,13 @@ type corpoSucesso struct {
 		CompletionTokens int     `json:"completion_tokens"`
 		Cost             float64 `json:"cost"`
 	} `json:"usage"`
-	Alfred struct {
+	Arauto struct {
 		CustoUSD float64 `json:"custo_usd"`
 		Sessao   string  `json:"sessao"`
-	} `json:"alfred"`
+	} `json:"arauto"`
 }
 
-func (a *Alfred) cabecalhos(r *http.Request) {
+func (a *Arauto) cabecalhos(r *http.Request) {
 	r.Header.Set("Content-Type", "application/json")
 	if a.Token != "" {
 		r.Header.Set("Authorization", "Bearer "+a.Token)
@@ -119,7 +119,7 @@ func (a *Alfred) cabecalhos(r *http.Request) {
 }
 
 // Chamar faz uma tentativa: POST e, se vier ticket, polling até o fim.
-func (a *Alfred) Chamar(ctx context.Context, p Pedido) (*Resposta, error) {
+func (a *Arauto) Chamar(ctx context.Context, p Pedido) (*Resposta, error) {
 	if len(p.Mensagens) == 0 {
 		return nil, novoErro(Fatal, "pedido sem mensagens")
 	}
@@ -164,7 +164,7 @@ func (a *Alfred) Chamar(ctx context.Context, p Pedido) (*Resposta, error) {
 	case http.StatusAccepted:
 		var t corpoTicket
 		if json.Unmarshal(dados, &t) != nil || t.ID == "" {
-			return nil, novoErro(Fatal, "alfred devolveu 202 sem id de ticket")
+			return nil, novoErro(Fatal, "arauto devolveu 202 sem id de ticket")
 		}
 		if a.AoCriarTicket != nil {
 			a.AoCriarTicket(ctx, t.ID)
@@ -175,7 +175,7 @@ func (a *Alfred) Chamar(ctx context.Context, p Pedido) (*Resposta, error) {
 	}
 }
 
-func (a *Alfred) fazer(req *http.Request) (int, []byte, error) {
+func (a *Arauto) fazer(req *http.Request) (int, []byte, error) {
 	resp, err := a.HTTP.Do(req)
 	if err != nil {
 		return 0, nil, err
@@ -187,7 +187,7 @@ func (a *Alfred) fazer(req *http.Request) (int, []byte, error) {
 
 // erroDeStatus classifica pela mensagem inteira de error.message (o antigo cortava em 200
 // caracteres do corpo bruto).
-func (a *Alfred) erroDeStatus(status int, dados []byte) *Erro {
+func (a *Arauto) erroDeStatus(status int, dados []byte) *Erro {
 	msg := strings.TrimSpace(string(dados))
 	var ce corpoErro
 	if json.Unmarshal(dados, &ce) == nil && ce.Error.Message != "" {
@@ -214,7 +214,7 @@ func (a *Alfred) erroDeStatus(status int, dados []byte) *Erro {
 	return Classificar(completo, a.Relogio.Agora())
 }
 
-func (a *Alfred) esperarTicket(ctx context.Context, id string, teto time.Duration, inicio time.Time) (*Resposta, error) {
+func (a *Arauto) esperarTicket(ctx context.Context, id string, teto time.Duration, inicio time.Time) (*Resposta, error) {
 	fim := a.Relogio.Agora().Add(teto)
 	for {
 		if err := a.Relogio.Dormir(ctx, a.Intervalo); err != nil {
@@ -244,17 +244,17 @@ func (a *Alfred) esperarTicket(ctx context.Context, id string, teto time.Duratio
 		case http.StatusOK:
 			return a.lerSucesso(dados, id, inicio)
 		case http.StatusNotFound:
-			return nil, &Erro{Classe: Repetivel, Msg: "ticket " + id + " sumiu (alfred reiniciou ou expulsou)", TicketPerdido: true}
+			return nil, &Erro{Classe: Repetivel, Msg: "ticket " + id + " sumiu (arauto reiniciou ou expulsou)", TicketPerdido: true}
 		default:
 			return nil, a.erroDeStatus(status, dados)
 		}
 	}
 }
 
-func (a *Alfred) lerSucesso(dados []byte, ticket string, inicio time.Time) (*Resposta, error) {
+func (a *Arauto) lerSucesso(dados []byte, ticket string, inicio time.Time) (*Resposta, error) {
 	var c corpoSucesso
 	if err := json.Unmarshal(dados, &c); err != nil {
-		return nil, novoErro(Repetivel, "resposta do alfred não é JSON: %v", err)
+		return nil, novoErro(Repetivel, "resposta do arauto não é JSON: %v", err)
 	}
 	if len(c.Choices) == 0 {
 		return nil, novoErro(Fatal, "resposta sem choices")
@@ -266,8 +266,8 @@ func (a *Alfred) lerSucesso(dados []byte, ticket string, inicio time.Time) (*Res
 		MotivoFim:    c.Choices[0].FinishReason,
 		TokensIn:     c.Usage.PromptTokens,
 		TokensOut:    c.Usage.CompletionTokens,
-		CustoBackend: c.Alfred.CustoUSD,
-		Sessao:       c.Alfred.Sessao,
+		CustoBackend: c.Arauto.CustoUSD,
+		Sessao:       c.Arauto.Sessao,
 		Ticket:       ticket,
 		DuracaoMs:    a.Relogio.Agora().Sub(inicio).Milliseconds(),
 	}
@@ -301,7 +301,7 @@ func textoDe(raw json.RawMessage) string {
 }
 
 // Saude consulta GET /healthz (não chama modelo).
-func (a *Alfred) Saude(ctx context.Context) (map[string]any, error) {
+func (a *Arauto) Saude(ctx context.Context) (map[string]any, error) {
 	cctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	req, err := http.NewRequestWithContext(cctx, http.MethodGet, a.Base+"/healthz", nil)
@@ -313,7 +313,7 @@ func (a *Alfred) Saude(ctx context.Context) (map[string]any, error) {
 		return nil, err
 	}
 	if status != http.StatusOK {
-		return nil, fmt.Errorf("alfred /healthz respondeu %d", status)
+		return nil, fmt.Errorf("arauto /healthz respondeu %d", status)
 	}
 	var m map[string]any
 	if err := json.Unmarshal(dados, &m); err != nil {
